@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>PPL(A) Trenažér</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: jedna stĺpcová "kartička letovej prípravy" — pruh s navigáciou hore, obsah max 760px.
+   Farby z leteckej mapy ICAO 1:500 000: purpurová (riadené prostory) a modrá (letiště, vodstvo). */
+:root {
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --sunk: #e6ecef;
+  --fg: #14232c;
+  --muted: #5b6d77;
+  --line: #cfd9de;
+  --accent: #a8166f;
+  --accent-soft: #f6e3ef;
+  --chart: #1d5c9e;
+  --chart-soft: #e1ecf7;
+  --ok: #1d7a45;
+  --ok-soft: #e0f1e7;
+  --bad: #b8321f;
+  --bad-soft: #f8e3df;
+  --warn: #9a6a00;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d151a; --surface: #152129; --sunk: #1c2a33; --fg: #e3ebee; --muted: #93a6b0; --line: #2a3b45;
+    --accent: #e86cba; --accent-soft: #3a1830; --chart: #7fb2ec; --chart-soft: #173149;
+    --ok: #5fcf8e; --ok-soft: #133524; --bad: #f07f6c; --bad-soft: #3d1a14; --warn: #e2b54a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d151a; --surface: #152129; --sunk: #1c2a33; --fg: #e3ebee; --muted: #93a6b0; --line: #2a3b45;
+  --accent: #e86cba; --accent-soft: #3a1830; --chart: #7fb2ec; --chart-soft: #173149;
+  --ok: #5fcf8e; --ok-soft: #133524; --bad: #f07f6c; --bad-soft: #3d1a14; --warn: #e2b54a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--chart); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .02em; display: flex; align-items: baseline; gap: 8px; margin-right: auto; }
+.brand small { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.sync { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; width: 100%; }
+nav.tabs a { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+main { padding-block: 20px 60px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; line-height: 1.1; }
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.btn { text-decoration: none; display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 9px 14px; font-weight: 500; }
+.btn:hover { border-color: var(--chart); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--chart); padding-inline: 8px; }
+.btn:disabled { opacity: .5; cursor: default; }
+select, input[type="date"], input[type="number"], input[type="search"], textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; max-width: 100%; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.chip.chart { background: var(--chart-soft); color: var(--chart); }
+
+/* Prehľad */
+.countdown { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: end; }
+.countdown .big { font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+.kpi b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+@media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .countdown .big { font-size: 52px; } }
+table.subj { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.subj th { text-align: left; font-weight: 500; }
+table.subj td, table.subj th { padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.subj tr:last-child td { border-bottom: 0; }
+table.subj .label { text-transform: none; letter-spacing: 0; }
+table.subj td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sname { display: flex; flex-direction: column; min-width: 0; }
+.sname span:first-child { font-weight: 500; }
+.meter { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; display: flex; min-width: 80px; }
+.meter i { display: block; height: 100%; }
+.meter .m3 { background: var(--ok); } .meter .m2 { background: var(--chart); } .meter .m1 { background: var(--warn); } .meter .m0 { background: var(--bad); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+.pass { font-family: var(--font-mono); font-weight: 500; }
+.pass.hi { color: var(--ok); } .pass.mid { color: var(--warn); } .pass.lo { color: var(--bad); }
+
+/* Otázka */
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qtext { font-size: 17px; font-weight: 500; white-space: pre-line; line-height: 1.45; }
+.qimg { display: block; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; max-height: 340px; width: auto; margin: 0 auto; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; text-align: left; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); line-height: 1.4; }
+.opt .k { font-family: var(--font-mono); font-weight: 500; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: var(--sunk); color: var(--muted); font-size: 13px; }
+.opt:hover:not(:disabled) { border-color: var(--chart); }
+.opt.sel { border-color: var(--chart); background: var(--chart-soft); }
+.opt.sel .k { background: var(--chart); color: var(--surface); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.right .k { background: var(--ok); color: var(--surface); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .k { background: var(--bad); color: var(--surface); }
+.opt:disabled { cursor: default; }
+.feedback { border-radius: 9px; padding: 10px 12px; font-weight: 500; }
+.feedback.ok { background: var(--ok-soft); color: var(--ok); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.progressline { height: 4px; background: var(--sunk); border-radius: 2px; overflow: hidden; }
+.progressline i { display: block; height: 100%; background: var(--accent); }
+.kbd { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+/* Test */
+.timer { font-family: var(--font-mono); font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--bad); }
+.grid-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.grid-nav button { font-family: var(--font-mono); font-size: 13px; padding: 6px 0; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); position: relative; }
+.grid-nav button.answered { background: var(--chart-soft); border-color: var(--chart); color: var(--chart); }
+.grid-nav button.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+.grid-nav button.flag::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.grid-nav button.r-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.grid-nav button.r-bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.subjpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.subjpick button { text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.subjpick button:hover { border-color: var(--accent); }
+.subjpick .t { font-weight: 500; }
+.verdict { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+
+/* Otázky */
+.qlist { display: flex; flex-direction: column; gap: 10px; }
+.qitem { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.qitem .ans { color: var(--ok); font-weight: 500; }
+.qitem .q { white-space: pre-line; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(5, 10, 14, .86); overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: calc(env(safe-area-inset-top, 0px) + 50px) max(10px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(10px, env(safe-area-inset-left, 0px)); }
+.overlay img { max-width: none; width: min(1400px, 200%); background: #fff; border-radius: 6px; }
+.overlay .close { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.overlay .zoom { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); display: flex; gap: 6px; }
+.overlay .zoom button { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.loading { padding: 40px 0; text-align: center; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+.note { font-size: 13px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--chart); }
+textarea { width: 100%; min-height: 90px; font-family: var(--font-mono); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) { .progressline i { transition: width .3s ease; } }
+</style>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1e1f22">
+<link rel="apple-touch-icon" href="../icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Študovňa">
+<style>.appnav{display:flex;gap:4px;padding:6px max(10px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top));background:#1e1f22;overflow-x:auto}
+.appnav a{flex:1 1 0;text-align:center;text-transform:none;letter-spacing:0;background:none;border:0;padding:9px 6px;border-radius:8px;color:#b5bac1;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;white-space:nowrap}
+.appnav a[aria-current=page]{background:#5865f2!important;color:#fff!important}.appnav .off{color:#f0b232}</style>
+</head>
+<body>
+<nav class="appnav" aria-label="Appka"><a href="../">🏠 Domov</a><a href="../ppl/" aria-current="page">✈️ PPL(A)</a><a href="../1k/">⚙️ 1K</a></nav>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">PPL(A) Trenažér <small>ÚCL · 896 otázek</small></div>
+    <span class="sync" id="sync">ukladanie: lokálne</span>
+    <nav class="tabs" aria-label="Sekcie">
+      <a href="#prehled">Prehľad</a>
+      <a href="#uceni">Učenie</a>
+      <a href="#test">Test</a>
+      <a href="#chyby">Chyby</a>
+      <a href="#otazky">Otázky</a>
+      <a href="#nastaveni">Nastavenia</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="loading" id="loadmsg">Načítavam otázky…</div></main>
+
+<script>
+"use strict";
+/* ====================== dáta a stav ====================== */
+const DAY = 864e5, HOUR = 36e5;
+// Leitnerove priehradky: 0 = práve chybná (vráti sa v tej istej relácii), 1–5 = interval v dňoch
+const INTERVAL_DAYS = [0, 1, 2, 4, 8, 16];
+const RELEARN_GAP = 3;          // chybná otázka sa vráti po 3 iných
+// odhad, s akou pravdepodobnosťou odpovieš správne podľa priehradky (nevidená = -1)
+const P_BOX = { "-1": 0.40, 0: 0.40, 1: 0.65, 2: 0.80, 3: 0.90, 4: 0.96, 5: 0.98 };
+const P_UNPUBLISHED = 0.55;     // 25 % otázok na skúške je nezverejnených
+const PASS = 0.75;
+
+let DATA = null, SUBJ = {}, Q = {}, ORDER = [];
+let state = {};                 // qid -> {b, d, n, w, l, x}
+let settings = { exam: "", newPerDay: 0 };
+let db = null, userId = null;
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const now = () => Date.now();
+const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function startOfDay(t = now()) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+function examTime() { return settings.exam ? new Date(settings.exam + "T08:00").getTime() : 0; }
+function daysLeft() {
+  const e = examTime(); if (!e) return null;
+  return Math.max(0, Math.round((startOfDay(e) - startOfDay()) / DAY));
+}
+
+/* ---------- algoritmus opakovania ---------- */
+function st(id) { return state[id] || null; }
+function boxOf(id) { const s = st(id); return s ? s.b : -1; }
+
+function grade(id, correct) {
+  const t = now();
+  const s = state[id] || { b: -1, d: 0, n: 0, w: 0, l: 0, x: 0 };
+  const first = s.n === 0;
+  s.n++; s.l = t; s.x = correct ? 1 : 0;
+  if (!correct) {
+    s.w++; s.b = 0; s.d = t;                    // späť na začiatok, vráti sa ešte dnes
+  } else if (first) {
+    s.b = 2;                                    // hneď správne: overí sa ešte raz o 2 dni (mohol to byť tip)
+  } else if (s.b === 0) {
+    s.b = 1;                                    // opravená chyba: zajtra znova
+  } else {
+    s.b = Math.min(5, s.b + 1);
+  }
+  if (s.b > 0) {
+    let due = startOfDay(t) + INTERVAL_DAYS[s.b] * DAY + 4 * HOUR;
+    // pred skúškou: čo nie je naisto (priehradka < 4), musí prísť na rad ešte deň pred skúškou
+    const e = examTime();
+    if (e && s.b < 4 && due > startOfDay(e) - DAY) due = Math.max(t + HOUR, startOfDay(e) - DAY);
+    s.d = due;
+  }
+  state[id] = s;
+  scheduleSave();
+  return s;
+}
+
+function counts(ids) {
+  let unseen = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, due = 0;
+  const t = now();
+  for (const id of ids) {
+    const s = st(id);
+    if (!s) { unseen++; continue; }
+    if (s.b === 0) b0++; else if (s.b === 1) b1++; else if (s.b === 2) b2++; else b3++;
+    if (s.d <= t) due++;
+  }
+  return { total: ids.length, unseen, b0, b1, b2, b3, due, seen: ids.length - unseen };
+}
+
+// pravdepodobnosť, že spravíš test z predmetu: n otázok, 75 % zverejnených, potrebuješ ≥ 75 %
+function passProb(code) {
+  const sj = SUBJ[code], ids = sj.ids;
+  const pPub = ids.reduce((a, id) => a + P_BOX[boxOf(id)], 0) / ids.length;
+  const n = sj.count, nPub = Math.round(n * 0.75), nUn = n - nPub, need = Math.ceil(n * PASS);
+  let dist = [1];
+  const add = (p, k) => { for (let i = 0; i < k; i++) { const nd = new Array(dist.length + 1).fill(0); dist.forEach((v, j) => { nd[j] += v * (1 - p); nd[j + 1] += v * p; }); dist = nd; } };
+  add(pPub, nPub); add(P_UNPUBLISHED, nUn);
+  return { prob: dist.slice(need).reduce((a, b) => a + b, 0), pPub, need, n };
+}
+
+function newToday() {
+  const t0 = startOfDay();
+  return Object.values(state).filter(s => s.first && s.first >= t0).length;
+}
+function newPerDay() {
+  if (settings.newPerDay > 0) return settings.newPerDay;
+  const unseen = ORDER.filter(id => !state[id]).length;
+  const dl = daysLeft();
+  const days = dl === null ? 7 : Math.max(1, dl - 1);   // posledný deň pred skúškou je na opakovanie
+  return Math.max(20, Math.ceil(unseen / days) + newToday());
+}
+
+/* ---------- ukladanie ---------- */
+let saveTimer = null;
+function scheduleSave() {
+  lsSet("ppl.state", state);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveRemote, 2500);
+}
+async function saveRemote() {
+  if (!db || !userId) return;
+  try {
+    await db.collection("data/users/" + userId).doc("progress").set({ state, settings, saved: now() });
+    $("#sync").textContent = "uložené v cloude " + new Date().toLocaleTimeString("sk", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    $("#sync").textContent = "cloud nedostupný, uložené lokálne";
+  }
+}
+function saveSettings() { lsSet("ppl.settings", settings); scheduleSave(); }
+function mergeState(remote) {
+  for (const [id, r] of Object.entries(remote || {})) {
+    const l = state[id];
+    if (!l || (r.l || 0) > (l.l || 0)) state[id] = r;
+  }
+}
+async function initCloud() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [d, u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!d || !u) return;
+    const id = await u.id();
+    if (!id) return;
+    db = d; userId = id;
+    const timer = setTimeout(() => { $("#sync").textContent = "cloud neodpovedá, ukladám lokálne"; }, 10000);
+    const snap = await db.collection("data/users/" + userId).doc("progress").get();
+    clearTimeout(timer);
+    const data = snap && (snap.data ? snap.data() : snap);
+    if (data && data.state) {
+      mergeState(data.state);
+      if (data.settings && !settings.exam) settings = Object.assign(settings, data.settings);
+      lsSet("ppl.state", state); lsSet("ppl.settings", settings);
+    }
+    $("#sync").textContent = "synchronizované cez claude.ai";
+    route();
+  } catch (e) {
+    $("#sync").textContent = "ukladanie: lokálne";
+  }
+}
+
+/* ====================== spoločné UI ====================== */
+const LETTERS = ["A", "B", "C", "D"];
+function imgHtml(q) {
+  return q.img.filter(f => f.endsWith(".jpg")).map(f =>
+    `<img class="qimg" src="img/${esc(f)}" alt="Příloha ${esc(f.replace(".jpg", ""))}" data-zoom="img/${esc(f)}" loading="lazy">`).join("");
+}
+function subjName(code) { const s = SUBJ[code]; return `${s.no}. ${s.name}`; }
+function boxChip(id) {
+  const s = st(id);
+  if (!s) return `<span class="chip">nová</span>`;
+  if (s.b === 0) return `<span class="chip bad">chybná · ${s.w}×</span>`;
+  if (s.b >= 3) return `<span class="chip ok">naučená</span>`;
+  return `<span class="chip chart">opakovanie ${s.b}</span>` + (s.w ? ` <span class="chip bad">${s.w}× zle</span>` : "");
+}
+document.addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]");
+  if (!z) return;
+  const ov = document.createElement("div");
+  ov.className = "overlay";
+  ov.innerHTML = `<div class="zoom"><button type="button" data-z="-">−</button><button type="button" data-z="+">+</button></div><button class="close" type="button">Zavrieť ✕</button><img src="${esc(z.dataset.zoom)}" alt="Zväčšená príloha">`;
+  let w = 100;
+  const im = $("img", ov);
+  im.style.width = "min(1400px, 100%)";
+  ov.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-z]");
+    if (b) { w = Math.max(50, Math.min(400, w + (b.dataset.z === "+" ? 40 : -40))); im.style.width = w + "%"; return; }
+    if (ev.target.closest(".close") || ev.target === ov) ov.remove();
+  });
+  document.body.appendChild(ov);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = $(".overlay"); if (o) o.remove(); } });
+
+/* ====================== Prehľad ====================== */
+function viewPrehled(app) {
+  const all = counts(ORDER), dl = daysLeft();
+  const per = newPerDay(), done = newToday();
+  let overall = 1;
+  const rows = DATA.subjects.map(s => {
+    const c = counts(SUBJ[s.code].ids), pp = passProb(s.code);
+    overall *= pp.prob;
+    const pct = v => (100 * v / c.total).toFixed(1) + "%";
+    const cls = pp.prob >= .9 ? "hi" : pp.prob >= .6 ? "mid" : "lo";
+    return `<tr>
+      <td><div class="sname"><span>${s.no}. ${esc(s.name)}</span><span class="label">${s.code} · ${s.count} ot. · ${s.minutes} min</span></div></td>
+      <td style="width:30%"><div class="meter" role="img" aria-label="Naučené ${c.b3}, rozpracované ${c.b1 + c.b2}, chybné ${c.b0}, nevidené ${c.unseen}">
+        <i class="m3" style="width:${pct(c.b3)}"></i><i class="m2" style="width:${pct(c.b2 + c.b1)}"></i><i class="m0" style="width:${pct(c.b0)}"></i></div>
+        <span class="label">${c.seen}/${c.total}${c.due ? ` · ${c.due} na rade` : ""}</span></td>
+      <td class="num"><span class="pass ${cls}">${Math.round(pp.prob * 100)} %</span></td>
+      <td class="num"><button class="btn quiet" data-learn="${s.code}">Učiť</button></td></tr>`;
+  }).join("");
+  const examTxt = dl === null
+    ? `<p class="muted">Nastav dátum skúšky v <a href="#nastaveni">Nastaveniach</a>, aby sa denný plán rozložil do posledného dňa.</p>`
+    : `<div class="countdown"><div class="big">${dl}</div><div><div class="label">dní do skúšky</div><h2>${new Date(examTime()).toLocaleDateString("sk", { weekday: "long", day: "numeric", month: "numeric" })}</h2></div></div>`;
+  app.innerHTML = `<div class="stack">
+    <section class="panel stack">${examTxt}
+      <div class="row"><a class="btn primary" href="#uceni">Pokračovať v učení</a>
+      <span class="muted">Dnes nové: <b class="mono">${Math.min(done, per)}/${per}</b> · na opakovanie: <b class="mono">${all.due}</b></span></div>
+    </section>
+    <div class="kpis">
+      <div class="kpi"><span class="label">videné</span><b>${all.seen}</b><span class="muted mono">z ${all.total}</span></div>
+      <div class="kpi"><span class="label">naučené</span><b>${all.b3}</b><span class="muted mono">${Math.round(100 * all.b3 / all.total)} %</span></div>
+      <div class="kpi"><span class="label">chybné teraz</span><b>${all.b0}</b><span class="muted mono">na zopakovanie</span></div>
+      <div class="kpi"><span class="label">všetkých 9 testov</span><b>${Math.round(overall * 100)} %</b><span class="muted mono">odhad šance</span></div>
+    </div>
+    <section class="panel stack">
+      <div class="row" style="justify-content:space-between"><h2>Predmety</h2>
+        <div class="legend"><span><i style="background:var(--ok)"></i>naučené</span><span><i style="background:var(--chart)"></i>rozpracované</span><span><i style="background:var(--bad)"></i>chybné</span><span><i style="background:var(--sunk)"></i>nevidené</span></div></div>
+      <div class="tablewrap"><table class="subj"><thead><tr><th>Predmet</th><th>Stav</th><th class="num" title="Odhad pravdepodobnosti, že test spravíš">Šanca</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">Šanca počíta so skutočným formátom: 75 % otázok testu je z týchto zverejnených, 25 % sú nezverejnené (počítané ako 55 % úspešnosť). Na 12 otázok treba 9 správnych, na 16 treba 12. Zverejnené otázky preto treba vedieť takmer na 100 %.</p>
+    </section>
+  </div>`;
+  app.querySelectorAll("[data-learn]").forEach(b => b.onclick = () => { learnFilter = b.dataset.learn; session = null; location.hash = "#uceni"; });
+}
+
+/* ====================== Učenie ====================== */
+let learnFilter = "ALL", session = null;
+function newSession() { return { served: 0, ok: 0, recent: [], cur: null, answered: false, extraNew: 0, mode: "plan" }; }
+
+function pickNext(sess) {
+  const t = now();
+  const ids = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids;
+  const recent = new Set(sess.recent.slice(-RELEARN_GAP));
+  // 1) chybné z tejto relácie, keď už prešli aspoň 3 iné otázky
+  const relearn = ids.filter(id => { const s = st(id); return s && s.b === 0 && !recent.has(id); });
+  if (relearn.length) return relearn.sort((a, b) => st(a).l - st(b).l)[0];
+  // 2) na opakovanie (najnižšia priehradka a najviac po termíne prvé)
+  const due = ids.filter(id => { const s = st(id); return s && s.b > 0 && s.d <= t && !recent.has(id); });
+  if (due.length) return due.sort((a, b) => st(a).b - st(b).b || st(a).d - st(b).d)[0];
+  // 3) nové otázky podľa denného plánu; striedame predmety, aby sa pokrytie rovnomerne zvyšovalo
+  if (newToday() < newPerDay() + sess.extraNew) {
+    const unseen = ids.filter(id => !state[id]);
+    if (unseen.length) {
+      const by = {};
+      unseen.forEach(id => (by[Q[id].s] = by[Q[id].s] || []).push(id));
+      const codes = Object.keys(by);
+      // predmet s najväčším podielom nevidených otázok
+      codes.sort((a, b) => by[b].length / SUBJ[b].ids.length - by[a].length / SUBJ[a].ids.length);
+      const pool = by[codes[0]];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+  }
+  // 4) chybné z minulosti, ktoré ešte nie sú naučené (len ak je chuť pokračovať)
+  if (sess.mode === "weak") {
+    const weak = ids.filter(id => { const s = st(id); return s && s.w > 0 && s.b < 3 && !recent.has(id); });
+    if (weak.length) return weak.sort((a, b) => st(b).w - st(a).w || st(a).b - st(b).b)[0];
+  }
+  // posledná chybná otázka sa vráti aj bez odstupu, aby relácia neskončila s neopravenou chybou
+  const left = ids.filter(id => { const s = st(id); return s && s.b === 0; });
+  if (left.length) return left.sort((a, b) => st(a).l - st(b).l)[0];
+  return null;
+}
+
+function renderQuestion(app, id, opts) {
+  const q = Q[id];
+  const perm = opts.perm;
+  const answered = opts.chosen !== undefined && opts.chosen !== null && opts.reveal;
+  const optHtml = perm.map((orig, i) => {
+    let cls = "opt";
+    if (answered) { if (orig === q.c) cls += " right"; else if (i === opts.chosen) cls += " wrong"; }
+    else if (i === opts.chosen) cls += " sel";
+    return `<button type="button" class="${cls}" data-i="${i}" ${answered ? "disabled" : ""}><span class="k">${LETTERS[i]}</span><span>${esc(q.a[orig])}</span></button>`;
+  }).join("");
+  return `<div class="panel stack">
+    <div class="qhead"><span class="label">${esc(q.id)} · ${esc(SUBJ[q.s].name)}</span><span>${opts.hideState ? "" : boxChip(id)}</span></div>
+    <p class="qtext">${esc(q.q)}</p>
+    ${imgHtml(q)}
+    <div class="opts">${optHtml}</div>
+  </div>`;
+}
+
+function viewUceni(app) {
+  if (!session) session = newSession();
+  const sess = session;
+  if (!sess.cur) {
+    sess.cur = pickNext(sess);
+    sess.answered = false; sess.chosen = null;
+    sess.perm = shuffle([0, 1, 2, 3]);
+  }
+  const filt = `<div class="row"><label class="label" for="lf">Predmet</label>
+    <select id="lf"><option value="ALL">Všetky predmety</option>${DATA.subjects.map(s => `<option value="${s.code}" ${learnFilter === s.code ? "selected" : ""}>${s.no}. ${esc(s.name)}</option>`).join("")}</select>
+    <span class="muted mono" style="margin-left:auto">${sess.ok}/${sess.served} správne</span></div>`;
+  if (!sess.cur) {
+    const ids = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids;
+    const c = counts(ids);
+    const weak = ids.filter(id => { const s = st(id); return s && s.w > 0 && s.b < 3; }).length;
+    app.innerHTML = `<div class="stack">${filt}<section class="panel stack">
+      <h1>Na dnes hotovo</h1>
+      <p>Denný plán nových otázok je splnený a nič nečaká na opakovanie. Zostáva <b class="mono">${c.unseen}</b> nevidených, <b class="mono">${weak}</b> otázok si už niekedy pokazil.</p>
+      <div class="row">
+        <button class="btn primary" id="more" ${c.unseen ? "" : "disabled"}>Ďalších 20 nových</button>
+        <button class="btn" id="weakb" ${weak ? "" : "disabled"}>Precvičiť chybné (${weak})</button>
+        <a class="btn" href="#test">Skúšobný test</a></div>
+      <p class="note">Opakovanie má zmysel až keď otázka „dozreje“: zajtra ti apka ponúkne tie, ktoré sú na rade.</p>
+    </section></div>`;
+    $("#more").onclick = () => { sess.extraNew += 20; viewUceni(app); };
+    $("#weakb").onclick = () => { sess.mode = "weak"; viewUceni(app); };
+    bindFilter(); return;
+  }
+  const id = sess.cur, q = Q[id];
+  const s = st(id);
+  const kind = !s ? "Nová otázka" : s.b === 0 ? "Oprava chyby" : "Opakovanie";
+  const per = newPerDay(), nt = newToday();
+  let fb = "";
+  if (sess.answered) {
+    const ok = sess.perm[sess.chosen] === q.c;
+    const ns = st(id);
+    const when = ns.b === 0 ? `vráti sa o ${RELEARN_GAP} otázky` : `ďalšie opakovanie ${new Date(ns.d).toLocaleDateString("sk", { weekday: "short", day: "numeric", month: "numeric" })}`;
+    fb = `<div class="feedback ${ok ? "ok" : "bad"}">${ok ? "Správne" : "Nesprávne, správna je " + LETTERS[sess.perm.indexOf(q.c)]} · ${when}</div>
+      <div class="row"><button class="btn primary" id="next">Ďalšia otázka</button><span class="kbd">Enter</span></div>`;
+  }
+  app.innerHTML = `<div class="stack">${filt}
+    <div class="row"><span class="chip ${kind === "Oprava chyby" ? "bad" : kind === "Nová otázka" ? "accent" : "chart"}">${kind}</span>
+      <span class="muted mono" style="font-size:12px">nové dnes ${Math.min(nt, per)}/${per}</span></div>
+    <div class="progressline"><i style="width:${Math.min(100, 100 * nt / per)}%"></i></div>
+    ${renderQuestion(app, id, { perm: sess.perm, chosen: sess.chosen, reveal: sess.answered, hideState: true })}
+    ${fb || `<span class="kbd">Klávesy 1–4 alebo A–D</span>`}
+  </div>`;
+  bindFilter();
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
+  if (sess.answered) $("#next").onclick = next;
+  function answer(i) {
+    if (sess.answered) return;
+    if (!state[id]) state[id] = { b: -1, d: 0, n: 0, w: 0, l: 0, x: 0, first: now() };
+    sess.chosen = i; sess.answered = true; sess.served++;
+    const ok = sess.perm[i] === q.c;
+    if (ok) sess.ok++;
+    grade(id, ok);
+    viewUceni(app);
+    const nb = $("#next"); if (nb) nb.focus();
+  }
+  function next() { sess.recent.push(id); sess.cur = null; viewUceni(app); window.scrollTo(0, 0); }
+  keyHandler = e => {
+    if (e.target.closest("select, input, textarea")) return;
+    const k = e.key.toUpperCase();
+    const idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+    if (!sess.answered && idx >= 0) answer(idx);
+    else if (sess.answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); }
+  };
+  function bindFilter() { $("#lf").onchange = e => { learnFilter = e.target.value; session = null; viewUceni(app); }; }
+}
+
+/* ====================== Test ====================== */
+let exam = lsGet("ppl.exam", null);
+function saveExam() { lsSet("ppl.exam", exam); }
+function startExam(code) {
+  const codes = code === "ALL" ? DATA.subjects.map(s => s.code) : [code];
+  const items = [];
+  let minutes = 0;
+  for (const c of codes) {
+    const sj = SUBJ[c];
+    minutes += sj.minutes;
+    shuffle(sj.ids).slice(0, sj.count).forEach(id => items.push({ id, perm: shuffle([0, 1, 2, 3]), ch: null, fl: false }));
+  }
+  exam = { code, items, cur: 0, start: now(), end: now() + minutes * 60e3, minutes, done: false };
+  saveExam();
+}
+let tick = null;
+function viewTest(app) {
+  clearInterval(tick);
+  if (!exam) return viewTestPick(app);
+  if (exam.done) return viewTestResult(app);
+  const it = exam.items[exam.cur];
+  const answered = exam.items.filter(x => x.ch !== null).length;
+  const title = exam.code === "ALL" ? "Všetkých 9 predmetov" : subjName(exam.code);
+  app.innerHTML = `<div class="stack">
+    <div class="row" style="justify-content:space-between"><div><div class="label">Skúšobný test</div><h2>${esc(title)}</h2></div>
+      <div style="text-align:right"><div class="timer" id="timer"></div><div class="label">${answered}/${exam.items.length} zodpovedaných</div></div></div>
+    <div class="grid-nav">${exam.items.map((x, i) => `<button type="button" data-go="${i}" class="${x.ch !== null ? "answered" : ""} ${i === exam.cur ? "current" : ""} ${x.fl ? "flag" : ""}" aria-label="Otázka ${i + 1}">${i + 1}</button>`).join("")}</div>
+    ${renderQuestion(app, it.id, { perm: it.perm, chosen: it.ch, reveal: false, hideState: true })}
+    <div class="row">
+      <button class="btn" id="prev" ${exam.cur === 0 ? "disabled" : ""}>← Späť</button>
+      <button class="btn" id="flag">${it.fl ? "Zrušiť značku" : "Označiť na neskôr"}</button>
+      <button class="btn" id="nxt" ${exam.cur === exam.items.length - 1 ? "disabled" : ""}>Ďalej →</button>
+      <span style="margin-left:auto"></span>
+      <button class="btn primary" id="submit">Odovzdať test</button>
+    </div>
+    <div id="confirm"></div>
+  </div>`;
+  const go = i => { exam.cur = i; saveExam(); viewTest(app); };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => { it.ch = +b.dataset.i; saveExam(); if (exam.cur < exam.items.length - 1) go(exam.cur + 1); else viewTest(app); });
+  $("#prev").onclick = () => go(exam.cur - 1);
+  $("#nxt").onclick = () => go(exam.cur + 1);
+  $("#flag").onclick = () => { it.fl = !it.fl; saveExam(); viewTest(app); };
+  $("#submit").onclick = () => {
+    const left = exam.items.length - exam.items.filter(x => x.ch !== null).length;
+    const fl = exam.items.filter(x => x.fl).length;
+    $("#confirm").innerHTML = `<div class="panel row"><span>${left ? `Nezodpovedaných: <b>${left}</b>. ` : ""}${fl ? `Označených: <b>${fl}</b>. ` : ""}Naozaj odovzdať?</span>
+      <button class="btn primary" id="yes">Áno, odovzdať</button><button class="btn" id="no">Ešte nie</button></div>`;
+    $("#yes").onclick = () => finishExam(app);
+    $("#no").onclick = () => { $("#confirm").innerHTML = ""; };
+  };
+  const upd = () => {
+    const ms = exam.end - now();
+    const el = $("#timer"); if (!el) return clearInterval(tick);
+    if (ms <= 0) { finishExam(app, true); return; }
+    const m = Math.floor(ms / 60e3), s = Math.floor(ms / 1e3) % 60;
+    el.textContent = `${m}:${String(s).padStart(2, "0")}`;
+    el.classList.toggle("low", ms < 5 * 60e3);
+  };
+  upd(); tick = setInterval(upd, 1000);
+  keyHandler = e => {
+    if (e.target.closest("select, input, textarea")) return;
+    const k = e.key.toUpperCase();
+    const idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+    if (idx >= 0) { it.ch = idx; saveExam(); if (exam.cur < exam.items.length - 1) go(exam.cur + 1); else viewTest(app); }
+    else if (e.key === "ArrowRight" && exam.cur < exam.items.length - 1) go(exam.cur + 1);
+    else if (e.key === "ArrowLeft" && exam.cur > 0) go(exam.cur - 1);
+  };
+}
+function finishExam(app, timeout) {
+  clearInterval(tick);
+  exam.done = true; exam.finished = now(); exam.timeout = !!timeout;
+  for (const it of exam.items) {
+    const ok = it.ch !== null && it.perm[it.ch] === Q[it.id].c;
+    it.ok = ok;
+    if (!state[it.id]) state[it.id] = { b: -1, d: 0, n: 0, w: 0, l: 0, x: 0, first: now() };
+    grade(it.id, ok);
+  }
+  const hist = lsGet("ppl.history", []);
+  const by = {};
+  exam.items.forEach(it => { const c = Q[it.id].s; by[c] = by[c] || [0, 0]; by[c][1]++; if (it.ok) by[c][0]++; });
+  hist.push({ t: exam.finished, code: exam.code, by });
+  lsSet("ppl.history", hist.slice(-100));
+  saveExam();
+  viewTest(app);
+}
+function viewTestResult(app) {
+  const by = {};
+  exam.items.forEach((it, i) => { const c = Q[it.id].s; (by[c] = by[c] || []).push(i); });
+  const total = exam.items.filter(x => x.ok).length, n = exam.items.length;
+  const pass = Object.entries(by).every(([c, idx]) => idx.filter(i => exam.items[i].ok).length >= Math.ceil(idx.length * PASS));
+  const secs = Math.round((exam.finished - exam.start) / 1000);
+  const rows = Object.entries(by).map(([c, idx]) => {
+    const ok = idx.filter(i => exam.items[i].ok).length, need = Math.ceil(idx.length * PASS);
+    return `<tr><td>${esc(subjName(c))}</td><td class="num">${ok}/${idx.length}</td><td class="num"><span class="chip ${ok >= need ? "ok" : "bad"}">${ok >= need ? "prospel" : "neprospel"} (min. ${need})</span></td></tr>`;
+  }).join("");
+  const wrong = exam.items.map((it, i) => ({ it, i })).filter(x => !x.it.ok);
+  app.innerHTML = `<div class="stack">
+    <section class="panel stack">
+      <div class="label">Výsledok testu${exam.timeout ? " · vypršal čas" : ""}</div>
+      <div class="row" style="align-items:baseline;gap:16px"><span class="verdict ${pass ? "ok" : "bad"}">${pass ? "PROSPEL" : "NEPROSPEL"}</span>
+        <span class="mono" style="font-size:20px">${total}/${n} · ${Math.round(100 * total / n)} %</span>
+        <span class="muted mono">${Math.floor(secs / 60)} min ${secs % 60} s z ${exam.minutes} min</span></div>
+      <div class="tablewrap"><table class="subj"><tbody>${rows}</tbody></table></div>
+      <p class="note">Skutočný test má asi štvrtinu otázok nezverejnených. Ak chceš mať rezervu, cieľ v simulácii je 100 %.${wrong.length ? " Chybné otázky sa zaradili na opakovanie." : ""}</p>
+      <div class="row"><button class="btn primary" id="again">Nový test</button>${wrong.length ? `<a class="btn" href="#uceni">Opraviť chyby v Učení</a>` : ""}</div>
+    </section>
+    <div class="grid-nav">${exam.items.map((x, i) => `<button type="button" data-go="${i}" class="${x.ok ? "r-ok" : "r-bad"}">${i + 1}</button>`).join("")}</div>
+    ${wrong.length ? `<h2>Chyby (${wrong.length})</h2>` : `<h2>Bez chyby</h2>`}
+    <div class="stack" id="wrongs">${wrong.map(({ it, i }) => `<div id="r${i}">${renderQuestion(app, it.id, { perm: it.perm, chosen: it.ch === null ? -1 : it.ch, reveal: true })}</div>`).join("")}</div>
+  </div>`;
+  $("#again").onclick = () => { exam = null; saveExam(); viewTest(app); };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.go, el = $("#r" + i);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  keyHandler = null;
+}
+function viewTestPick(app) {
+  const hist = lsGet("ppl.history", []).slice(-8).reverse();
+  app.innerHTML = `<div class="stack">
+    <div><h1>Skúšobný test</h1><p class="muted">Rovnako ako na ÚCL: náhodné otázky z predmetu, časový limit, výsledok až na konci. Odpovede sú zamiešané, k otázkam sa dá vrátiť a označiť si ich.</p></div>
+    <div class="subjpick">${DATA.subjects.map(s => `<button type="button" data-ex="${s.code}"><span class="t">${s.no}. ${esc(s.name)}</span><span class="label">${s.count} otázok · ${s.minutes} min · min. ${Math.ceil(s.count * PASS)} správne</span></button>`).join("")}
+      <button type="button" data-ex="ALL"><span class="t">Celá skúška</span><span class="label">120 otázok · 240 min · každý predmet ≥ 75 %</span></button></div>
+    ${hist.length ? `<section class="panel stack"><h3>Posledné testy</h3><div class="tablewrap"><table class="subj"><tbody>${hist.map(h => {
+      const ok = Object.values(h.by).reduce((a, v) => a + v[0], 0), n = Object.values(h.by).reduce((a, v) => a + v[1], 0);
+      const pass = Object.values(h.by).every(v => v[0] >= Math.ceil(v[1] * PASS));
+      return `<tr><td>${esc(h.code === "ALL" ? "Celá skúška" : subjName(h.code))}</td><td class="muted mono">${new Date(h.t).toLocaleString("sk", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</td><td class="num">${ok}/${n}</td><td class="num"><span class="chip ${pass ? "ok" : "bad"}">${pass ? "prospel" : "neprospel"}</span></td></tr>`;
+    }).join("")}</tbody></table></div></section>` : ""}
+  </div>`;
+  app.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { startExam(b.dataset.ex); viewTest(app); window.scrollTo(0, 0); });
+}
+
+/* ====================== Chyby ====================== */
+function viewChyby(app) {
+  const list = ORDER.filter(id => { const s = st(id); return s && s.w > 0; })
+    .sort((a, b) => (st(a).b >= 3) - (st(b).b >= 3) || st(b).w - st(a).w || st(a).b - st(b).b);
+  const open = list.filter(id => st(id).b < 3).length;
+  app.innerHTML = `<div class="stack">
+    <div class="row" style="justify-content:space-between"><div><h1>Chyby</h1><p class="muted">${list.length ? `${list.length} otázok si aspoň raz pokazil, z toho ${open} ešte nie je naučených.` : "Zatiaľ žiadne chyby."}</p></div>
+      ${open ? `<button class="btn primary" id="drill">Precvičiť ${open} chybných</button>` : ""}</div>
+    <div class="qlist">${list.map(id => qItem(id)).join("")}</div>
+  </div>`;
+  const d = $("#drill");
+  if (d) d.onclick = () => { learnFilter = "ALL"; session = newSession(); session.mode = "weak"; session.extraNew = -1e6; location.hash = "#uceni"; };
+}
+function qItem(id) {
+  const q = Q[id];
+  return `<article class="qitem"><div class="row" style="justify-content:space-between"><span class="label">${esc(q.id)} · ${esc(SUBJ[q.s].name)}</span><span>${boxChip(id)}</span></div>
+    <p class="q">${esc(q.q)}</p>${q.img.length ? `<div>${q.img.filter(f => f.endsWith(".jpg")).map(f => `<button class="btn quiet" type="button" data-zoom="img/${esc(f)}">Príloha ${esc(f.replace(".jpg", ""))}</button>`).join("")}</div>` : ""}
+    <p class="ans">✓ ${esc(q.a[q.c])}</p></article>`;
+}
+
+/* ====================== Otázky ====================== */
+let browse = { s: "ALL", f: "", only: "all", limit: 60 };
+function viewOtazky(app) {
+  app.innerHTML = `<div class="stack">
+    <h1>Všetky otázky</h1>
+    <div class="row">
+      <select id="bs"><option value="ALL">Všetky predmety</option>${DATA.subjects.map(s => `<option value="${s.code}" ${browse.s === s.code ? "selected" : ""}>${s.no}. ${esc(s.name)}</option>`).join("")}</select>
+      <select id="bo"><option value="all">všetky</option><option value="new">nevidené</option><option value="weak">chybné</option><option value="learned">naučené</option></select>
+      <input type="search" id="bf" placeholder="Hľadať v otázkach a odpovediach" value="${esc(browse.f)}" style="flex:1;min-width:180px">
+    </div>
+    <p class="muted mono" id="bc"></p>
+    <div class="qlist" id="bl"></div>
+    <button class="btn" id="bm">Zobraziť ďalšie</button>
+  </div>`;
+  $("#bo").value = browse.only;
+  const draw = () => {
+    const f = fold(browse.f.trim());
+    const ids = (browse.s === "ALL" ? ORDER : SUBJ[browse.s].ids).filter(id => {
+      const s = st(id);
+      if (browse.only === "new" && s) return false;
+      if (browse.only === "weak" && !(s && s.w > 0)) return false;
+      if (browse.only === "learned" && !(s && s.b >= 3)) return false;
+      return !f || Q[id]._f.includes(f);
+    });
+    $("#bc").textContent = `${ids.length} otázok`;
+    $("#bl").innerHTML = ids.slice(0, browse.limit).map(qItem).join("");
+    $("#bm").hidden = ids.length <= browse.limit;
+  };
+  $("#bs").onchange = e => { browse.s = e.target.value; browse.limit = 60; draw(); };
+  $("#bo").onchange = e => { browse.only = e.target.value; browse.limit = 60; draw(); };
+  $("#bf").oninput = e => { browse.f = e.target.value; browse.limit = 60; draw(); };
+  $("#bm").onclick = () => { browse.limit += 60; draw(); };
+  draw();
+}
+
+/* ====================== Nastavenia ====================== */
+function viewNastaveni(app) {
+  app.innerHTML = `<div class="stack">
+    <h1>Nastavenia</h1>
+    <section class="panel stack">
+      <h3>Skúška</h3>
+      <div class="row"><label for="ex">Dátum skúšky</label><input type="date" id="ex" value="${esc(settings.exam)}"></div>
+      <div class="row"><label for="npd">Nových otázok denne</label><input type="number" id="npd" min="0" max="900" value="${settings.newPerDay || ""}" placeholder="auto" style="width:90px">
+        <span class="note">Prázdne = automaticky: nevidené otázky sa rozložia do dňa pred skúškou (teraz ${newPerDay()} denne).</span></div>
+      <button class="btn primary" id="saveS" style="align-self:flex-start">Uložiť</button>
+      <span class="note" id="savedS"></span>
+    </section>
+    <section class="panel stack">
+      <h3>Ako funguje opakovanie</h3>
+      <p>Každá otázka je v jednej z priehradiek. Nová otázka zodpovedaná hneď správne ide do priehradky 2 a vráti sa o 2 dni, aby sa overilo, že to nebol tip. Správna odpoveď posunie otázku o priehradku vyššie: 1 → 2 → 4 → 8 dní. Chyba ju vráti na začiatok: ukáže sa znova po ${RELEARN_GAP} iných otázkach, potom zajtra, potom o 2 dni.</p>
+      <p>Čo ešte nie je naučené (priehradka pod 4), sa vždy ukáže najneskôr deň pred skúškou. V Učení majú prednosť chyby, potom otázky na rade, potom nové podľa denného plánu, s prednosťou predmetom, kde máš najviac nevideného.</p>
+    </section>
+    <section class="panel stack">
+      <h3>Záloha pokroku</h3>
+      <p class="note">${db ? "Pokrok sa ukladá do tvojho účtu na claude.ai, takže ho uvidíš na mobile aj na počítači." : "Pokrok je uložený len v tomto prehliadači. Zálohu si skopíruj a vlož na inom zariadení."}</p>
+      <div class="row"><button class="btn" id="exp">Skopírovať zálohu</button><span class="note" id="expmsg"></span></div>
+      <textarea id="io" placeholder="Sem vlož zálohu a klikni Obnoviť" aria-label="Záloha pokroku"></textarea>
+      <div class="row"><button class="btn" id="imp">Obnoviť zo zálohy</button><span class="note" id="impmsg"></span></div>
+    </section>
+    <section class="panel stack">
+      <h3>Vymazať pokrok</h3>
+      <div class="row"><button class="btn" id="reset">Vymazať všetko</button><span id="resetc"></span></div>
+    </section>
+    <p class="note">Otázky: <a href="${esc(DATA.source)}" target="_blank" rel="noopener">zverejnené zkušební otázky ÚCL</a> (PPL/LAPL, letoun), asi 75 % databázy. Autorské práva k otázkam má Educademy GmbH, apka slúži len na osobné štúdium.</p>
+  </div>`;
+  $("#saveS").onclick = () => {
+    settings.exam = $("#ex").value; settings.newPerDay = Math.max(0, parseInt($("#npd").value || "0", 10) || 0);
+    saveSettings(); $("#savedS").textContent = `Uložené. Denný plán: ${newPerDay()} nových otázok.`;
+  };
+  $("#exp").onclick = async () => {
+    const txt = JSON.stringify({ v: 1, state, settings, history: lsGet("ppl.history", []) });
+    $("#io").value = txt;
+    try { await navigator.clipboard.writeText(txt); $("#expmsg").textContent = "Skopírované do schránky."; }
+    catch { $("#io").select(); $("#expmsg").textContent = "Text je označený v poli nižšie, skopíruj ho."; }
+  };
+  $("#imp").onclick = () => {
+    try {
+      const d = JSON.parse($("#io").value);
+      if (!d.state) throw new Error();
+      mergeState(d.state);
+      if (d.settings) settings = Object.assign(settings, d.settings);
+      if (d.history) lsSet("ppl.history", d.history);
+      saveSettings(); $("#impmsg").textContent = `Obnovené: ${Object.keys(d.state).length} otázok.`;
+    } catch { $("#impmsg").textContent = "Toto nie je platná záloha. Skopíruj celý text zo „Skopírovať zálohu“."; }
+  };
+  $("#reset").onclick = () => {
+    $("#resetc").innerHTML = `<span class="row"><span>Zmaže sa pokrok v ${Object.keys(state).length} otázkach.</span><button class="btn primary" id="resetY">Áno, vymazať</button></span>`;
+    $("#resetY").onclick = () => { state = {}; lsSet("ppl.history", []); exam = null; saveExam(); scheduleSave(); session = null; $("#resetc").textContent = "Vymazané."; };
+  };
+}
+
+/* ====================== smerovanie ====================== */
+let keyHandler = null;
+document.addEventListener("keydown", e => { if (keyHandler && !$(".overlay")) keyHandler(e); });
+const VIEWS = { prehled: viewPrehled, uceni: viewUceni, test: viewTest, chyby: viewChyby, otazky: viewOtazky, nastaveni: viewNastaveni };
+function route() {
+  if (!DATA) return;
+  const name = (location.hash || "#prehled").slice(1);
+  const v = VIEWS[name] ? name : "prehled";
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  keyHandler = null; clearInterval(tick);
+  VIEWS[v]($("#app"));
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+
+async function load() {
+  state = lsGet("ppl.state", {});
+  settings = Object.assign(settings, lsGet("ppl.settings", {}));
+  try {
+    const res = await fetch("data/questions.json");
+    if (!res.ok) throw new Error(res.status);
+    DATA = await res.json();
+  } catch (e) {
+    $("#loadmsg").textContent = "Otázky sa nepodarilo načítať. Ak apku otváraš ako súbor, spusti v priečinku „python -m http.server“ a otvor http://localhost:8000.";
+    return;
+  }
+  for (const s of DATA.subjects) SUBJ[s.code] = Object.assign({ ids: [] }, s);
+  for (const q of DATA.questions) { Q[q.id] = q; SUBJ[q.s].ids.push(q.id); ORDER.push(q.id); q._f = fold(q.q + " " + q.a.join(" ") + " " + q.id); }
+  route();
+  initCloud();
+}
+load();
+</script>
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
+(function(){const n=document.querySelector(".appnav a");function u(){n.textContent=navigator.onLine?"🏠 Domov":"🏠 Domov · offline";n.classList.toggle("off",!navigator.onLine)}addEventListener("online",u);addEventListener("offline",u);u()})();</script>
+</body>
+</html>

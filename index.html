@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Študovňa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e1f22">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Študovňa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root { --bg: #f2f3f5; --card: #fff; --line: #e1e2e6; --text: #2e3035; --muted: #5c5e66; --accent: #5865f2; --ok: #23a55a; --warn: #c27c0e; --bar: #e3e5e8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1f22; --card: #2b2d31; --line: #3f4147; --text: #f2f3f5; --muted: #b5bac1; --accent: #5865f2; --ok: #3ba55c; --warn: #f0b232; --bar: #3f4147; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 560px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+h1 { font-size: 24px; margin: 8px 0 2px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 26px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+.net { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--bar); color: var(--muted); vertical-align: middle; margin-left: 6px; }
+.net.on { color: var(--ok); } .net.off { color: var(--warn); }
+a.app { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; min-height: 84px; }
+a.app:active { transform: scale(.99); }
+.ico { flex: 0 0 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 26px; background: var(--accent); color: #fff; }
+.app b { display: block; font-size: 18px; }
+.app small { display: block; color: var(--muted); font-size: 14px; }
+.meter { height: 6px; border-radius: 99px; background: var(--bar); overflow: hidden; margin-top: 8px; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; width: 0; transition: width .3s; }
+.go { margin-left: auto; font-size: 22px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.card p { margin: 0 0 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+button, label.btn { font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; border: 0; border-radius: 10px; padding: 13px 16px; min-height: 46px; background: var(--accent); color: #fff; cursor: pointer; flex: 1 1 auto; text-align: center; }
+button.quiet, label.btn { background: var(--bar); color: var(--text); }
+button:disabled { opacity: .55; cursor: default; }
+.note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.ok { color: var(--ok); font-weight: 600; }
+ol { margin: 0; padding-left: 20px; } ol li { margin: 4px 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Študovňa <span class="net" id="net"></span></h1>
+  <p class="sub">PPL(A) a Základy konstruování (1K) – funguje aj bez internetu.</p>
+
+  <a class="app" href="ppl/"><span class="ico">✈️</span><span style="flex:1;min-width:0"><b>PPL(A)</b><small id="s-ppl">otázky ÚCL</small><span class="meter"><i id="m-ppl"></i></span></span><span class="go">›</span></a>
+  <a class="app" href="1k/"><span class="ico">⚙️</span><span style="flex:1;min-width:0"><b>1K · Základy konstruování</b><small id="s-1k">test 30 úloh / 60 min</small><span class="meter"><i id="m-1k"></i></span></span><span class="go">›</span></a>
+
+  <h2>Offline</h2>
+  <div class="card">
+    <p id="off-txt">Zisťujem, čo je v telefóne…</p>
+    <div class="meter" style="margin:0 0 12px"><i id="off-m"></i></div>
+    <div class="row"><button id="dl" type="button">Stiahnuť všetko do telefónu</button></div>
+    <p class="note" id="off-note">Otázky aj všetky obrázky sa uložia do telefónu, potom ide učenie aj test bez signálu.</p>
+  </div>
+
+  <section id="inst-sec">
+    <h2>Inštalácia</h2>
+    <div class="card">
+      <div class="row" id="inst-row" hidden><button id="inst" type="button">📲 Nainštalovať do mobilu</button></div>
+      <div id="inst-help">
+        <p><b>Android (Chrome):</b></p>
+        <ol><li>menu <b>⋮</b> vpravo hore</li><li><b>Inštalovať aplikáciu</b> / <b>Pridať na plochu</b></li></ol>
+        <p style="margin-top:10px"><b>iPhone (Safari):</b></p>
+        <ol><li>tlačidlo <b>Zdieľať</b> (štvorec so šípkou)</li><li><b>Pridať na plochu</b></li></ol>
+        <p class="note">Z Discordu najprv otvor odkaz v Chrome / Safari (⋯ → Otvoriť v prehliadači), vo vnútri Discordu sa inštalovať nedá.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2>Záloha pokroku</h2>
+  <div class="card">
+    <p>Pokrok tejto appky je uložený v tomto telefóne (oddelene od Discordu). Zálohou ho prenesieš do iného prehliadača alebo telefónu.</p>
+    <div class="row">
+      <button class="quiet" id="exp" type="button">⬇️ Uložiť zálohu</button>
+      <label class="btn" for="imp">⬆️ Nahrať zálohu</label>
+      <input type="file" id="imp" accept="application/json,.json" hidden>
+    </div>
+    <p class="note" id="bk-note"></p>
+  </div>
+  <p class="note" id="ver"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEYS = /^(ppl|1k)\./;
+let FILES = null, busy = false;
+
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }
+function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1).replace(".", ",") + " MB"; }
+
+function net() {
+  const on = navigator.onLine;
+  $("net").textContent = on ? "online" : "offline";
+  $("net").className = "net " + (on ? "on" : "off");
+  $("dl").disabled = busy || !on || !FILES;
+}
+addEventListener("online", net); addEventListener("offline", net);
+
+function progress(counts) {
+  for (const k of ["ppl", "1k"]) {
+    const st = lsGet(k + ".state") || {}, vals = Object.values(st);
+    const seen = vals.filter(s => s && s.n > 0).length, sure = vals.filter(s => s && s.b >= 3).length;
+    const total = counts && counts[k];
+    if (total) {
+      $("s-" + k).textContent = `${total} otázok · precvičené ${seen} · isté ${sure}`;
+      $("m-" + k).style.width = (100 * sure / total).toFixed(1) + "%";
+    }
+  }
+}
+
+async function cachedSet() {
+  const have = new Set();
+  for (const name of ["app-shell", "app-media"]) {
+    const c = await caches.open(name);
+    for (const r of await c.keys()) have.add(new URL(r.url).pathname);
+  }
+  return have;
+}
+
+async function offlineStatus() {
+  if (!("caches" in window) || !FILES) return;
+  const have = await cachedSet();
+  const all = FILES.files, done = all.filter(f => have.has(new URL(f.url, location).pathname));
+  const size = all.reduce((a, f) => a + f.size, 0), got = done.reduce((a, f) => a + f.size, 0);
+  $("off-m").style.width = (100 * done.length / all.length).toFixed(1) + "%";
+  if (done.length === all.length) {
+    $("off-txt").innerHTML = `<span class="ok">✓ Všetko je v telefóne</span> – ${all.length} súborov, ${mb(size)}. Ide to aj bez internetu.`;
+    $("dl").textContent = "Skontrolovať aktualizácie";
+  } else {
+    $("off-txt").textContent = `V telefóne: ${done.length} z ${all.length} súborov (${mb(got)} z ${mb(size)}).`;
+    $("dl").textContent = "Stiahnuť všetko do telefónu";
+  }
+  return done.length === all.length;
+}
+
+async function download(refresh) {
+  if (busy || !FILES) return;
+  busy = true; net();
+  try {
+    const have = await cachedSet(), shell = await caches.open("app-shell"), media = await caches.open("app-media");
+    const todo = FILES.files.filter(f => refresh ? !/\/img\//.test(f.url) || !have.has(new URL(f.url, location).pathname)
+                                                  : !have.has(new URL(f.url, location).pathname));
+    let n = 0, fail = 0;
+    const work = todo.slice();
+    async function worker() {
+      while (work.length) {
+        const f = work.shift();
+        try {
+          const r = await fetch(f.url, { cache: "no-cache" });
+          if (!r.ok) throw new Error(r.status);
+          await (/\/img\//.test(f.url) ? media : shell).put(new URL(f.url, location).pathname, r);
+        } catch { fail++; }
+        n++;
+        $("off-txt").textContent = `Sťahujem… ${n} / ${todo.length}`;
+        $("off-m").style.width = (100 * n / Math.max(1, todo.length)).toFixed(1) + "%";
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    await offlineStatus();
+    if (fail) $("off-note").textContent = `${fail} súborov sa nepodarilo stiahnuť (slabý signál?) – skús znova.`;
+  } finally { busy = false; net(); }
+}
+$("dl").onclick = () => download(true);
+
+async function loadFiles() {
+  try {
+    const r = await fetch("files.json", { cache: "no-cache" });
+    if (!r.ok) throw 0;
+    FILES = await r.json();
+    try { localStorage.setItem("app.files", JSON.stringify(FILES)); } catch {}
+  } catch { FILES = lsGet("app.files"); }
+  progress(FILES && FILES.counts);
+  if (FILES) $("ver").textContent = "Verzia dát: " + FILES.version;
+  const complete = await offlineStatus();
+  net();
+  if (FILES && !complete && navigator.onLine) download(false);   // pri prvom otvorení stiahni všetko samo
+}
+
+// inštalácia
+let deferred = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (standalone) $("inst-sec").hidden = true;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("inst-row").hidden = false; });
+$("inst").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("inst-row").hidden = true; };
+addEventListener("appinstalled", () => { $("inst-sec").hidden = true; });
+
+// záloha pokroku
+$("exp").onclick = () => {
+  const out = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEYS.test(k)) out[k] = localStorage.getItem(k); }
+  const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ studovna: 1, saved: d.toISOString(), data: out })], { type: "application/json" }));
+  a.download = `studovna-zaloha-${stamp}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  $("bk-note").textContent = `Uložené (${Object.keys(out).length} položiek).`;
+};
+$("imp").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (!j || j.studovna !== 1 || typeof j.data !== "object") throw 0;
+    const keys = Object.keys(j.data).filter(k => KEYS.test(k) && typeof j.data[k] === "string");
+    if (!confirm(`Nahrať zálohu z ${new Date(j.saved).toLocaleString("sk")}? Prepíše terajší pokrok v tomto telefóne.`)) return;
+    for (const k of keys) localStorage.setItem(k, j.data[k]);
+    $("bk-note").textContent = `Nahraté (${keys.length} položiek).`;
+    progress(FILES && FILES.counts);
+  } catch { $("bk-note").textContent = "Toto nie je záloha zo Študovne."; }
+  e.target.value = "";
+};
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+net(); loadFiles();
+addEventListener("pageshow", () => progress(FILES && FILES.counts));
+</script>
+</body>
+</html>

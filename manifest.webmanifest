@@ -1,0 +1,22 @@
+{
+  "name": "Študovňa – PPL(A) a 1K",
+  "short_name": "Študovňa",
+  "description": "Otázky PPL(A) a Základy konstruování (1K) aj bez internetu",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1f22",
+  "theme_color": "#1e1f22",
+  "lang": "sk",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "PPL(A)", "url": "./ppl/", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "1K", "url": "./1k/", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
