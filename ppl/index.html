@@ -251,6 +251,7 @@ function grade(id, correct) {
   }
   state[id] = s;
   scheduleSave();
+  if (window.STV) STV.answer("ppl", id, correct);
   return s;
 }
 
@@ -609,12 +610,14 @@ function viewTest(app) {
 function finishExam(app, timeout) {
   clearInterval(tick);
   exam.done = true; exam.finished = now(); exam.timeout = !!timeout;
+  if (window.STV) STV.examStart();
   for (const it of exam.items) {
     const ok = it.ch !== null && it.perm[it.ch] === Q[it.id].c;
     it.ok = ok;
     if (!state[it.id]) state[it.id] = { b: -1, d: 0, n: 0, w: 0, l: 0, x: 0, first: now() };
     grade(it.id, ok);
   }
+  if (window.STV) STV.exam("ppl", exam.items.filter(it => it.ok).length, exam.items.length);
   const hist = lsGet("ppl.history", []);
   const by = {};
   exam.items.forEach(it => { const c = Q[it.id].s; by[c] = by[c] || [0, 0]; by[c][1]++; if (it.ok) by[c][0]++; });
@@ -814,7 +817,7 @@ async function load() {
 load();
 </script>
 
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
+<script src="../stv.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
 (function(){const n=document.querySelector(".appnav a");function u(){n.textContent=navigator.onLine?"🏠 Domov":"🏠 Domov · offline";n.classList.toggle("off",!navigator.onLine)}addEventListener("online",u);addEventListener("offline",u);u()})();</script>
 </body>
 </html>

@@ -1,10 +1,10 @@
-// Offline appka (PPL(A) + 1K). Rozsah /app/. Verziu doplní server (945a065e92 = odtlačok súborov).
+// Offline appka (PPL(A) + 1K). Rozsah /app/. Verziu doplní server (0adaf2b1cd = odtlačok súborov).
 // Stratégia: obrázky a písma z cache (nemenia sa), stránky a dáta: hneď z cache a na pozadí aktualizovať
 // (keď je internet). Bez internetu alebo pri mŕtvej adrese ide všetko z cache.
-const VERSION = "945a065e92";
+const VERSION = "0adaf2b1cd";
 const SHELL = "app-shell";   // stránky, dáta, ikony (aktualizujú sa na pozadí)
 const MEDIA = "app-media";   // obrázky otázok + písma (nemenné)
-const CORE = ["./", "./ppl/", "./1k/", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
+const CORE = ["./", "./ppl/", "./1k/", "./stv.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
               "./ppl/data/questions.json", "./1k/data/1K_otazky.json"];
 
 self.addEventListener("install", e => {

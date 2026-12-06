@@ -142,6 +142,7 @@ function grade(id, ok) {
   if (!ok) { s.w++; s.b = 0; s.d = t; }
   else { s.b = s.n === 1 ? 2 : s.b === 0 ? 1 : Math.min(5, s.b + 1); s.d = sod(t) + INTERVAL[s.b] * DAY + 4 * 36e5; }
   state[id] = s; lsSet("1k.state", state);
+  if (window.STV) STV.answer("1k", id, ok);
 }
 const newToday = () => Object.values(state).filter(s => s.first >= sod()).length;
 
@@ -362,7 +363,7 @@ function viewTest(app) {
   $("#prev").onclick = () => go(exam.cur - 1); $("#nxt").onclick = () => go(exam.cur + 1);
   $("#end").onclick = () => { $("#conf").innerHTML = `<div class="panel row"><span>Nezodpovedaných: ${EXAM_N - doneN}. Odovzdať?</span><button class="btn primary" id="yes">Áno</button></div>`;
     $("#yes").onclick = finish; };
-  function finish() { clearInterval(tick); exam.finished = now(); for (const x of exam.items) { x.ok = isCorrect(x, x.chosen != null ? x.chosen : x.given || ""); x.done = true; grade(x.id, x.ok); } lsSet("1k.exam", exam); viewTest(app); }
+  function finish() { clearInterval(tick); exam.finished = now(); if (window.STV) STV.examStart(); for (const x of exam.items) { x.ok = isCorrect(x, x.chosen != null ? x.chosen : x.given || ""); x.done = true; grade(x.id, x.ok); } if (window.STV) STV.exam("1k", exam.items.filter(x => x.ok).length, exam.items.length); lsSet("1k.exam", exam); viewTest(app); }
   const up = () => { const left = Math.round((exam.start + EXAM_MIN * 60e3 - now()) / 1000), el = $("#timer");
     if (left <= 0) return finish();
     if (el) { el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; el.style.color = left < 300 ? "var(--bad)" : ""; } };
@@ -411,7 +412,7 @@ window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); })
 })();
 </script>
 
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
+<script src="../stv.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
 (function(){const n=document.querySelector(".appnav a");function u(){n.textContent=navigator.onLine?"🏠 Domov":"🏠 Domov · offline";n.classList.toggle("off",!navigator.onLine)}addEventListener("online",u);addEventListener("offline",u);u()})();</script>
 </body>
 </html>

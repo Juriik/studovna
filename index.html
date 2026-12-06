@@ -41,6 +41,27 @@ button:disabled { opacity: .55; cursor: default; }
 .ok { color: var(--ok); font-weight: 600; }
 ol { margin: 0; padding-left: 20px; } ol li { margin: 4px 0; }
 [hidden] { display: none !important; }
+.prof { display: flex; align-items: center; gap: 12px; }
+.av { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 19px; }
+.prof b { font-size: 17px; } .prof small { display: block; color: var(--muted); font-size: 13px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.kpi { background: var(--bg); border-radius: 10px; padding: 8px 6px; text-align: center; }
+.kpi b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; } .kpi span { font-size: 12px; color: var(--muted); }
+.seg { display: flex; background: var(--bar); border-radius: 10px; padding: 3px; gap: 3px; margin-bottom: 8px; }
+.seg button { flex: 1; min-height: 36px; padding: 6px 4px; background: none; color: var(--muted); font-size: 14px; border-radius: 8px; }
+.seg button[aria-pressed=true] { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.board { list-style: none; margin: 8px 0 0; padding: 0; }
+.board li { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--line); }
+.board li:first-child { border-top: 0; }
+.board li.me { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 10px; }
+.rk { flex: 0 0 30px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.who { flex: 1; min-width: 0; } .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who small { color: var(--muted); font-size: 12px; }
+.pts { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; } .pts small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.dlg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.dlg .card { width: min(420px, 100%); }
+.dlg input { width: 100%; font: 17px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); margin: 6px 0 4px; }
+.err { color: #f23f43; font-size: 14px; min-height: 1.2em; margin: 4px 0 8px; }
 </style>
 </head>
 <body>
@@ -48,8 +69,25 @@ ol { margin: 0; padding-left: 20px; } ol li { margin: 4px 0; }
   <h1>Študovňa <span class="net" id="net"></span></h1>
   <p class="sub">PPL(A) a Základy konstruování (1K) – funguje aj bez internetu.</p>
 
+  <div class="card" id="prof-card" style="margin-bottom:12px">
+    <div class="prof"><span class="av" id="av">?</span><span style="flex:1;min-width:0"><b id="p-nick">Bez prezývky</b><small id="p-sync"></small></span>
+      <button class="quiet" id="p-edit" type="button" style="flex:0 0 auto;min-height:38px;padding:8px 12px">Upraviť</button></div>
+    <div class="kpis" id="p-kpis" hidden><div class="kpi"><b id="k-pts">0</b><span>bodov</span></div><div class="kpi"><b id="k-rank">–</b><span>tento týždeň</span></div><div class="kpi"><b id="k-streak">0</b><span>🔥 séria</span></div></div>
+    <div class="row" style="margin-top:10px"><button class="quiet" id="p-link" type="button" hidden>🔗 Prepojiť s Discordom</button></div>
+  </div>
+
   <a class="app" href="ppl/"><span class="ico">✈️</span><span style="flex:1;min-width:0"><b>PPL(A)</b><small id="s-ppl">otázky ÚCL</small><span class="meter"><i id="m-ppl"></i></span></span><span class="go">›</span></a>
   <a class="app" href="1k/"><span class="ico">⚙️</span><span style="flex:1;min-width:0"><b>1K · Základy konstruování</b><small id="s-1k">test 30 úloh / 60 min</small><span class="meter"><i id="m-1k"></i></span></span><span class="go">›</span></a>
+
+  <h2>Rebríček</h2>
+  <div class="card">
+    <div class="seg" id="seg-p"><button type="button" data-p="week" aria-pressed="true">Tento týždeň</button><button type="button" data-p="all" aria-pressed="false">Celkovo</button></div>
+    <div class="seg" id="seg-k"><button type="button" data-k="all" aria-pressed="true">Všetko</button><button type="button" data-k="ppl" aria-pressed="false">PPL(A)</button><button type="button" data-k="1k" aria-pressed="false">1K</button></div>
+    <ol class="board" id="board"><li><span class="who"><small>Načítavam…</small></span></li></ol>
+    <p class="note" id="b-note"></p>
+    <details class="note"><summary style="cursor:pointer">Ako sa počítajú body</summary>
+      <p style="margin:6px 0 0">Správna odpoveď 3 b, nesprávna 1 b (tá istá otázka najviac 2× za deň). Test: 2 b za každú správnu + 10 b, keď ho spravíš (1K od 50 %, PPL od 75 %). 🔥 séria = dni po sebe s aspoň 10 odpoveďami. Učiť sa môžeš aj offline, body sa pripíšu po pripojení.</p></details>
+  </div>
 
   <h2>Offline</h2>
   <div class="card">
@@ -85,9 +123,17 @@ ol { margin: 0; padding-left: 20px; } ol li { margin: 4px 0; }
   </div>
   <p class="note" id="ver"></p>
 </main>
+<div class="dlg" id="dlg" hidden><div class="card">
+  <h3 style="margin:0 0 4px" id="d-title">Ako ti máme hovoriť?</h3>
+  <p class="note" style="margin:0 0 6px" id="d-text">Zadaj prezývku, pod ktorou budeš v rebríčku. Učiť sa dá aj bez nej.</p>
+  <input id="d-in" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="prezývka">
+  <p class="err" id="d-err"></p>
+  <div class="row"><button class="quiet" id="d-no" type="button">Neskôr</button><button id="d-ok" type="button">Uložiť</button></div>
+</div></div>
+<script src="stv.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const KEYS = /^(ppl|1k)\./;
+const KEYS = /^(ppl\.|1k\.|app\.profile$|app\.queue$)/;
 let FILES = null, busy = false;
 
 function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }
@@ -215,9 +261,102 @@ $("imp").onchange = async e => {
   e.target.value = "";
 };
 
+
+// ---------- profil, prezývka, rebríček
+let bP = "week", bK = "all", dlgMode = "nick";
+function ago(t) { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "práve teraz" : m < 60 ? `pred ${m} min` : m < 1440 ? `pred ${Math.round(m / 60)} h` : `pred ${Math.round(m / 1440)} d`; }
+function esc(x) { return String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+
+function renderProfile() {
+  const p = STV.profile() || {}, me = STV.me(), pend = STV.pending();
+  const nick = p.rename || p.nick;
+  $("av").textContent = nick ? nick[0].toUpperCase() : "?";
+  $("p-nick").textContent = nick || "Bez prezývky";
+  $("p-edit").textContent = nick ? "Upraviť" : "Zadať prezývku";
+  let t;
+  if (!nick) t = "Bez prezývky sa body do rebríčka neukladajú.";
+  else if (p.error) t = "⚠️ " + p.error;
+  else if (!p.token) t = navigator.onLine ? "Prihlasujem…" : "Prihlásim ťa, keď bude internet.";
+  else if (pend) t = `⏳ ${pend} ${pend === 1 ? "odpoveď čaká" : pend < 5 ? "odpovede čakajú" : "odpovedí čaká"} na odoslanie`;
+  else t = p.synced ? `✓ synchronizované ${ago(p.synced)}` : "✓ prihlásený";
+  if (me && me.discord) t += ` · 🔗 ${me.discord_name || "Discord"}`;
+  $("p-sync").textContent = t;
+  $("p-kpis").hidden = !p.token;
+  $("p-link").hidden = !p.token || !!(me && me.discord);
+  if (me) { $("k-pts").textContent = me.pts; $("k-streak").textContent = me.streak; }
+}
+
+function openDlg(mode) {
+  dlgMode = mode;
+  const p = STV.profile() || {};
+  $("d-title").textContent = mode === "link" ? "Prepojiť s Discordom" : (p.nick ? "Zmeniť prezývku" : "Ako ti máme hovoriť?");
+  $("d-text").textContent = mode === "link" ? "V Discorde napíš /appka a opíš sem 6-miestny kód. Body z appky ti potom pôjdu aj do XP v bote."
+                                            : "Zadaj prezývku, pod ktorou budeš v rebríčku. Učiť sa dá aj bez nej.";
+  $("d-in").value = mode === "link" ? "" : (p.rename || p.nick || "");
+  $("d-in").placeholder = mode === "link" ? "napr. K7PX2M" : "prezývka";
+  $("d-in").maxLength = mode === "link" ? 6 : 20;
+  $("d-err").textContent = mode === "nick" && p.error ? p.error : "";
+  $("dlg").hidden = false; setTimeout(() => $("d-in").focus(), 50);
+}
+$("d-no").onclick = () => { if (dlgMode === "nick" && !(STV.profile() || {}).nick) STV.skip(); $("dlg").hidden = true; };
+$("d-ok").onclick = async () => {
+  const v = $("d-in").value.trim();
+  if (dlgMode === "link") {
+    $("d-err").textContent = "";
+    try { await STV.link(v); $("dlg").hidden = true; renderProfile(); loadBoard(); }
+    catch (e) { $("d-err").textContent = e.message; }
+    return;
+  }
+  if (v.length < 2 || v.length > 20) { $("d-err").textContent = "Prezývka musí mať 2 až 20 znakov."; return; }
+  if (!/^[\p{L}\p{N} ._-]+$/u.test(v)) { $("d-err").textContent = "Len písmená, číslice, medzera a . _ -"; return; }
+  $("d-ok").disabled = true;
+  try { await STV.setNick(v); } catch {}
+  $("d-ok").disabled = false;
+  const p = STV.profile() || {};
+  if (p.error) { $("d-err").textContent = p.error; return; }
+  $("dlg").hidden = true; renderProfile(); loadBoard();
+};
+$("d-in").addEventListener("keydown", e => { if (e.key === "Enter") $("d-ok").click(); });
+$("p-edit").onclick = () => openDlg("nick");
+$("p-link").onclick = () => openDlg("link");
+
+function seg(id, attr, val) { for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset[attr] === val)); }
+$("seg-p").onclick = e => { const b = e.target.closest("button"); if (!b) return; bP = b.dataset.p; seg("seg-p", "p", bP); loadBoard(); };
+$("seg-k").onclick = e => { const b = e.target.closest("button"); if (!b) return; bK = b.dataset.k; seg("seg-k", "k", bK); loadBoard(); };
+
+async function loadBoard() {
+  const el = $("board");
+  try {
+    const j = await STV.board(bP, bK);
+    if (!j.top.length) el.innerHTML = `<li><span class="who"><small>${bP === "week" ? "Tento týždeň ešte nikto nemá body. Buď prvý!" : "Zatiaľ prázdne."}</small></span></li>`;
+    else el.innerHTML = j.top.map(r => {
+      const parts = [`${r.answers} odp.`];
+      if (r.acc != null) parts.push(`${r.acc} % správne`);
+      const best = bK === "all" ? Object.entries(r.best).map(([k, v]) => `${k.toUpperCase()} test ${v} %`) : (r.best[bK] != null ? [`najlepší test ${r.best[bK]} %`] : []);
+      return `<li class="${r.me ? "me" : ""}"><span class="rk">${r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}</span>
+        <span class="who"><b>${esc(r.nick)}${r.streak ? ` <small>🔥${r.streak}</small>` : ""}${r.discord ? ' <small title="prepojený s Discordom">🔗</small>' : ""}</b><small>${parts.concat(best).join(" · ")}</small></span>
+        <span class="pts">${r.pts}<small>b</small></span></li>`;
+    }).join("");
+    const mine = j.top.find(r => r.me);
+    if (bP === "week" && bK === "all") $("k-rank").textContent = mine ? `${mine.rank}.` : "–";
+    $("b-note").textContent = (j.cached ? `Offline – stav ${ago(j.at)}. ` : "") + `${j.players} ${j.players === 1 ? "hráč" : j.players < 5 ? "hráči" : "hráčov"}` + (j.since ? ` · od pondelka ${j.since.slice(8, 10)}.${j.since.slice(5, 7)}.` : "");
+  } catch (e) {
+    el.innerHTML = `<li><span class="who"><small>${e.offline ? "Rebríček sa ukáže, keď bude internet a server bude bežať." : esc(e.message)}</small></span></li>`;
+    $("b-note").textContent = "";
+  }
+}
+
+STV.onChange(renderProfile);
+renderProfile();
+loadBoard();
+setTimeout(() => { const p = STV.profile(); if (!p || (!p.nick && !p.skipped)) openDlg("nick"); }, 400);
+addEventListener("online", () => { renderProfile(); setTimeout(loadBoard, 1500); });
+addEventListener("offline", renderProfile);
+setInterval(() => { if (document.visibilityState === "visible") { renderProfile(); } }, 30e3);
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 net(); loadFiles();
-addEventListener("pageshow", () => progress(FILES && FILES.counts));
+addEventListener("pageshow", () => { progress(FILES && FILES.counts); renderProfile(); STV.sync().then(loadBoard, () => {}); });
 </script>
 </body>
 </html>
