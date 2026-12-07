@@ -400,6 +400,8 @@ function route() { if (!DATA) return; const v = VIEWS[location.hash.slice(1)] ? 
   document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   keyH = null; clearInterval(tick); VIEWS[v]($("#app")); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+// pokrok stiahnutý z iného zariadenia
+window.addEventListener("stv-progress", () => { state = lsGet("1k.state", {}); if (DATA && ["", "#prehled", "#caste", "#otazky"].includes(location.hash)) route(); });
 (async () => {
   state = lsGet("1k.state", {});
   for (const [url, img] of [["data/1K_otazky.json", "img/"], ["../../seed/1K_otazky.json", "../../materials/1K/otazky/"]]) {

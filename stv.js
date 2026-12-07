@@ -51,6 +51,37 @@
     return out;
   }
 
+  // pokrok v učení: ostáva v telefóne (funguje offline) a pri prihlásení sa zlučuje so serverom,
+  // takže ten istý profil má na každom zariadení všetko
+  const PKEYS = ["ppl.state", "1k.state", "ppl.settings", "ppl.history", "1k.drillLv"];
+  const MERGE = { "ppl.state": 1, "1k.state": 1 };
+  const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return s.length + ":" + h; };
+  function mergeState(a, b) {
+    const out = Object.assign({}, a);
+    for (const [id, r] of Object.entries(b || {})) if (r && (!out[id] || (r.l || 0) > (out[id].l || 0))) out[id] = r;
+    return out;
+  }
+  async function syncProgress(token) {
+    const sent = get("app.psync", {}), items = {};
+    for (const k of PKEYS) {
+      const raw = localStorage.getItem(k);
+      if (raw == null || sent[k] === hash(raw)) continue;
+      try { items[k] = { d: JSON.parse(raw), at: Date.now() }; } catch {}
+    }
+    const j = await call("progress", { token, items });
+    let changed = false;
+    for (const [k, v] of Object.entries(j.items || {})) {
+      if (!PKEYS.includes(k)) continue;
+      const cur = get(k, null);
+      const nv = MERGE[k] ? mergeState(cur || {}, v.d) : (items[k] && items[k].at >= v.at ? cur : v.d);
+      const raw = JSON.stringify(nv);
+      if (raw !== localStorage.getItem(k)) { try { localStorage.setItem(k, raw); changed = true; } catch {} }
+      sent[k] = hash(raw);
+    }
+    set("app.psync", sent);
+    if (changed) dispatchEvent(new CustomEvent("stv-progress"));
+  }
+
   function push(ev) {
     const q = get(LS.queue, []);
     q.push(Object.assign({ id: rid(), ts: Date.now() }, ev));
@@ -105,6 +136,7 @@
             set(LS.me, Object.assign(j.me, { at: Date.now() }));
             if (!batch.some(e => done.has(e.id))) break;
           } while (q.length);
+          try { await syncProgress(p.token); } catch (e) { if (e.status === 401) throw e; }
           p.error = null; p.synced = Date.now(); set(LS.profile, p);
         } catch (e) {
           if (e.status === 401) { delete p.token; }   // profil zmizol zo servera: prihlási sa nanovo
@@ -135,6 +167,7 @@
     async login(code) {
       const j = await call("login", { code });
       set(LS.profile, { nick: j.nick, token: j.token, skipped: false, error: null });
+      set("app.psync", {});
       set(LS.me, null); emit();
       STV.sync().catch(() => {});
       return j;

@@ -797,6 +797,11 @@ function route() {
   VIEWS[v]($("#app"));
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+// pokrok stiahnutý z iného zariadenia
+window.addEventListener("stv-progress", () => {
+  state = lsGet("ppl.state", {}); settings = Object.assign(settings, lsGet("ppl.settings", {}));
+  if (DATA && ["", "#prehled"].includes(location.hash)) route();
+});
 
 async function load() {
   state = lsGet("ppl.state", {});
