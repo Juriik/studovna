@@ -1,7 +1,7 @@
-// Offline appka (PPL(A) + 1K). Rozsah /app/. Verziu doplní server (9ab7f9316f = odtlačok súborov).
+// Offline appka (PPL(A) + 1K). Rozsah /app/. Verziu doplní server (ff00b15969 = odtlačok súborov).
 // Stratégia: obrázky a písma z cache (nemenia sa), stránky a dáta: hneď z cache a na pozadí aktualizovať
 // (keď je internet). Bez internetu alebo pri mŕtvej adrese ide všetko z cache.
-const VERSION = "9ab7f9316f";
+const VERSION = "ff00b15969";
 const SHELL = "app-shell";   // stránky, dáta, ikony (aktualizujú sa na pozadí)
 const MEDIA = "app-media";   // obrázky otázok + písma (nemenné)
 const CORE = ["./", "./ppl/", "./1k/", "./stv.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",

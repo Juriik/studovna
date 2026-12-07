@@ -413,7 +413,7 @@ function viewPrehled(app) {
 
 /* ====================== Učenie ====================== */
 let learnFilter = "ALL", session = null;
-function newSession() { return { served: 0, ok: 0, recent: [], cur: null, answered: false, extraNew: 0, mode: "plan" }; }
+function newSession() { return { served: 0, ok: 0, recent: [], cur: null, answered: false, extraNew: 0, mode: "new" }; }
 
 function pickNext(sess) {
   const t = now();
@@ -422,11 +422,12 @@ function pickNext(sess) {
   // 1) chybné z tejto relácie, keď už prešli aspoň 3 iné otázky
   const relearn = ids.filter(id => { const s = st(id); return s && s.b === 0 && !recent.has(id); });
   if (relearn.length) return relearn.sort((a, b) => st(a).l - st(b).l)[0];
-  // 2) na opakovanie (najnižšia priehradka a najviac po termíne prvé)
+  // 2) na opakovanie len keď si to vyberieš tlačidlom (alebo keď už nie je nič nové)
   const due = ids.filter(id => { const s = st(id); return s && s.b > 0 && s.d <= t && !recent.has(id); });
-  if (due.length) return due.sort((a, b) => st(a).b - st(b).b || st(a).d - st(b).d)[0];
-  // 3) nové otázky podľa denného plánu; striedame predmety, aby sa pokrytie rovnomerne zvyšovalo
-  if (newToday() < newPerDay() + sess.extraNew) {
+  const pickDue = () => due.sort((a, b) => st(a).b - st(b).b || st(a).d - st(b).d)[0];
+  if (sess.mode === "review") return due.length ? pickDue() : null;
+  // 3) nové otázky bez denného stropu; striedame predmety, aby sa pokrytie rovnomerne zvyšovalo
+  if (sess.mode === "new") {
     const unseen = ids.filter(id => !state[id]);
     if (unseen.length) {
       const by = {};
@@ -437,6 +438,7 @@ function pickNext(sess) {
       const pool = by[codes[0]];
       return pool[Math.floor(Math.random() * pool.length)];
     }
+    if (due.length) return pickDue();
   }
   // 4) chybné z minulosti, ktoré ešte nie sú naučené (len ak je chuť pokračovať)
   if (sess.mode === "weak") {
@@ -483,15 +485,15 @@ function viewUceni(app) {
     const c = counts(ids);
     const weak = ids.filter(id => { const s = st(id); return s && s.w > 0 && s.b < 3; }).length;
     app.innerHTML = `<div class="stack">${filt}<section class="panel stack">
-      <h1>Na dnes hotovo</h1>
-      <p>Denný plán nových otázok je splnený a nič nečaká na opakovanie. Zostáva <b class="mono">${c.unseen}</b> nevidených, <b class="mono">${weak}</b> otázok si už niekedy pokazil.</p>
+      <h1>${sess.mode === "review" ? "Opakovanie hotové" : "Všetko prejdené"}</h1>
+      <p>Na opakovanie teraz nič nečaká. Zostáva <b class="mono">${c.unseen}</b> nevidených, <b class="mono">${weak}</b> otázok si už niekedy pokazil.</p>
       <div class="row">
-        <button class="btn primary" id="more" ${c.unseen ? "" : "disabled"}>Ďalších 20 nových</button>
+        <button class="btn primary" id="more" ${c.unseen ? "" : "disabled"}>Pokračovať v nových</button>
         <button class="btn" id="weakb" ${weak ? "" : "disabled"}>Precvičiť chybné (${weak})</button>
         <a class="btn" href="#test">Skúšobný test</a></div>
       <p class="note">Opakovanie má zmysel až keď otázka „dozreje“: zajtra ti apka ponúkne tie, ktoré sú na rade.</p>
     </section></div>`;
-    $("#more").onclick = () => { sess.extraNew += 20; viewUceni(app); };
+    $("#more").onclick = () => { sess.mode = "new"; viewUceni(app); };
     $("#weakb").onclick = () => { sess.mode = "weak"; viewUceni(app); };
     bindFilter(); return;
   }
@@ -499,6 +501,10 @@ function viewUceni(app) {
   const s = st(id);
   const kind = !s ? "Nová otázka" : s.b === 0 ? "Oprava chyby" : "Opakovanie";
   const per = newPerDay(), nt = newToday();
+  const ids0 = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids, dueN = counts(ids0).due;
+  const modeBtn = sess.mode === "review"
+    ? `<button class="btn" id="modeb" style="margin-left:auto">Späť na nové</button>`
+    : `<button class="btn" id="modeb" style="margin-left:auto" ${dueN ? "" : "disabled"}>Opakovať${dueN ? ` (${dueN})` : ""}</button>`;
   let fb = "";
   if (sess.answered) {
     const ok = sess.perm[sess.chosen] === q.c;
@@ -509,12 +515,13 @@ function viewUceni(app) {
   }
   app.innerHTML = `<div class="stack">${filt}
     <div class="row"><span class="chip ${kind === "Oprava chyby" ? "bad" : kind === "Nová otázka" ? "accent" : "chart"}">${kind}</span>
-      <span class="muted mono" style="font-size:12px">nové dnes ${Math.min(nt, per)}/${per}</span></div>
+      <span class="muted mono" style="font-size:12px">nové dnes ${nt} · plán ${per}</span>${modeBtn}</div>
     <div class="progressline"><i style="width:${Math.min(100, 100 * nt / per)}%"></i></div>
     ${renderQuestion(app, id, { perm: sess.perm, chosen: sess.chosen, reveal: sess.answered, hideState: true })}
     ${fb || `<span class="kbd">Klávesy 1–4 alebo A–D</span>`}
   </div>`;
   bindFilter();
+  $("#modeb").onclick = () => { sess.mode = sess.mode === "review" ? "new" : "review"; if (!sess.answered) sess.cur = null; viewUceni(app); };
   app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
   if (sess.answered) $("#next").onclick = next;
   function answer(i) {
@@ -535,7 +542,7 @@ function viewUceni(app) {
     if (!sess.answered && idx >= 0) answer(idx);
     else if (sess.answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); }
   };
-  function bindFilter() { $("#lf").onchange = e => { learnFilter = e.target.value; session = null; viewUceni(app); }; }
+  function bindFilter() { $("#lf").onchange = e => { const m = session.mode; learnFilter = e.target.value; session = newSession(); session.mode = m; viewUceni(app); }; }
 }
 
 /* ====================== Test ====================== */
@@ -743,7 +750,7 @@ function viewNastaveni(app) {
     <section class="panel stack">
       <h3>Ako funguje opakovanie</h3>
       <p>Každá otázka je v jednej z priehradiek. Nová otázka zodpovedaná hneď správne ide do priehradky 2 a vráti sa o 2 dni, aby sa overilo, že to nebol tip. Správna odpoveď posunie otázku o priehradku vyššie: 1 → 2 → 4 → 8 dní. Chyba ju vráti na začiatok: ukáže sa znova po ${RELEARN_GAP} iných otázkach, potom zajtra, potom o 2 dni.</p>
-      <p>Čo ešte nie je naučené (priehradka pod 4), sa vždy ukáže najneskôr deň pred skúškou. V Učení majú prednosť chyby, potom otázky na rade, potom nové podľa denného plánu, s prednosťou predmetom, kde máš najviac nevideného.</p>
+      <p>Čo ešte nie je naučené (priehradka pod 4), sa vždy ukáže najneskôr deň pred skúškou. V Učení majú prednosť chyby, potom nové otázky bez denného stropu (plán je len orientačný), s prednosťou predmetom, kde máš najviac nevideného. Otázky na rade si spustíš tlačidlom Opakovať.</p>
     </section>
     <section class="panel stack">
       <h3>Záloha pokroku</h3>
