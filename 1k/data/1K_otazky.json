@@ -30,7 +30,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "Z23-003",
@@ -44,7 +44,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "Z23-004",
@@ -96,7 +96,8 @@
    "ans_img": "z23_007_ans.jpg",
    "labeled": false,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 4
   },
   {
    "id": "Z23-008",
@@ -109,7 +110,8 @@
    "ans_img": "z23_008_ans.jpg",
    "labeled": false,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 2
   },
   {
    "id": "Z23-009",
@@ -123,7 +125,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "Z23-010",
@@ -137,7 +139,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "Z23-011",
@@ -150,7 +152,8 @@
    "ans_img": "z23_011_ans.jpg",
    "labeled": false,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 2
   },
   {
    "id": "Z23-012",
@@ -177,7 +180,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "Z23-014",
@@ -203,7 +206,8 @@
    "ans_img": "z23_015_ans.jpg",
    "labeled": false,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 3
   },
   {
    "id": "Z23-016",
@@ -230,7 +234,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "Z23-019",
@@ -258,7 +262,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 1
+   "freq": 4
   },
   {
    "id": "Z23-021",
@@ -272,7 +276,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 5
+   "freq": 10
   },
   {
    "id": "Z23-022",
@@ -286,7 +290,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": "Šrafovat až k díře (k malému průměru závitu).",
-   "freq": 9
+   "freq": 12
   },
   {
    "id": "Z23-023",
@@ -312,7 +316,8 @@
    "ans_img": "z23_024_ans.jpg",
    "labeled": false,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 3
   },
   {
    "id": "Z23-025",
@@ -326,7 +331,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 7
   },
   {
    "id": "Z23-026",
@@ -367,7 +372,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 1
+   "freq": 4
   },
   {
    "id": "Z23-029",
@@ -380,7 +385,8 @@
    "ans_img": "z23_029_ans.jpg",
    "labeled": true,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 2
   },
   {
    "id": "Z23-030",
@@ -421,7 +427,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "Z23-033",
@@ -501,7 +507,7 @@
    "labeled": true,
    "conf": "kľúč",
    "note": null,
-   "freq": 1
+   "freq": 5
   },
   {
    "id": "Z23-041",
@@ -514,7 +520,8 @@
    "ans_img": "z23_041_ans.jpg",
    "labeled": true,
    "conf": "kľúč",
-   "note": null
+   "note": null,
+   "freq": 2
   },
   {
    "id": "Z23-043",
@@ -554,7 +561,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "Z23-048",
@@ -568,7 +575,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "Z23-049",
@@ -582,7 +589,7 @@
    "labeled": false,
    "conf": "kľúč",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "Z23-051",
@@ -738,7 +745,8 @@
    "q": "Určete největší dovolenou hodnotu závislé tolerance polohy os děr podle obrázku, je-li skutečný průměr děr Ds = 6,50 mm. Hodnotu pište v mm.",
    "a": "0,3",
    "conf": "kľúč",
-   "note": "Ø6,5 je dolní mezní rozměr = maximum materiálu, nemůžeme zvětšovat pole. Pokud Ds = 6,60 → Tmax = 0,4."
+   "note": "Ø6,5 je dolní mezní rozměr = maximum materiálu, nemůžeme zvětšovat pole. Pokud Ds = 6,60 → Tmax = 0,4.",
+   "freq": 2
   },
   {
    "id": "Z23-p85",
@@ -926,7 +934,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 4
+   "freq": 7
   },
   {
    "id": "OLD-T003",
@@ -945,7 +953,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "OLD-T004",
@@ -964,7 +972,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 11
+   "freq": 17
   },
   {
    "id": "OLD-T005",
@@ -983,7 +991,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 4
+   "freq": 6
   },
   {
    "id": "OLD-T006",
@@ -1002,7 +1010,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 6
+   "freq": 10
   },
   {
    "id": "OLD-T007",
@@ -1021,7 +1029,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-T008",
@@ -1040,7 +1048,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T009",
@@ -1059,7 +1067,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 4
+   "freq": 7
   },
   {
    "id": "OLD-T010",
@@ -1078,7 +1086,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 4
+   "freq": 5
   },
   {
    "id": "OLD-T011",
@@ -1093,7 +1101,7 @@
    "id": "OLD-T012",
    "src": "staré testy 1K (fotky 2007–2022)",
    "q": "Vyberte správné tvrzení o „posunutém tolerančním poli“.",
-   "conf": "riešenie",
+   "conf": "kontrola",
    "note": "Posunuté (promítnuté) toleranční pole se značí Ⓟ, ne L.",
    "type": "choice",
    "opts": [
@@ -1106,7 +1114,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T013",
@@ -1125,7 +1133,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T014",
@@ -1144,7 +1152,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-T015",
@@ -1163,7 +1171,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 4
   },
   {
    "id": "OLD-T016",
@@ -1182,7 +1190,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T017",
@@ -1201,7 +1209,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 7
   },
   {
    "id": "OLD-T018",
@@ -1220,7 +1228,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T019",
@@ -1239,7 +1247,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T020",
@@ -1277,7 +1285,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T022",
@@ -1296,7 +1304,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T023",
@@ -1315,7 +1323,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T024",
@@ -1334,7 +1342,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T025",
@@ -1352,7 +1360,8 @@
    ],
    "n": 5,
    "a": "A",
-   "shuffle": true
+   "shuffle": true,
+   "freq": 3
   },
   {
    "id": "OLD-T026",
@@ -1371,7 +1380,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T027",
@@ -1390,7 +1399,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "OLD-T028",
@@ -1409,7 +1418,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T029",
@@ -1428,7 +1437,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T030",
@@ -1447,7 +1456,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T031",
@@ -1466,7 +1475,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-T032",
@@ -1485,7 +1494,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-T033",
@@ -1504,7 +1513,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T034",
@@ -1523,7 +1532,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-T035",
@@ -1542,7 +1551,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-T036",
@@ -1561,7 +1570,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T037",
@@ -1580,7 +1589,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-T038",
@@ -1599,7 +1608,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-T039",
@@ -1618,7 +1627,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T040",
@@ -1637,7 +1646,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "OLD-T041",
@@ -1675,7 +1684,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T043",
@@ -1694,7 +1703,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T044",
@@ -1713,7 +1722,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T045",
@@ -1768,7 +1777,8 @@
    ],
    "n": 5,
    "a": "A",
-   "shuffle": true
+   "shuffle": true,
+   "freq": 2
   },
   {
    "id": "OLD-T048",
@@ -1863,7 +1873,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T053",
@@ -1882,7 +1892,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T054",
@@ -1920,7 +1930,7 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-T056",
@@ -1938,7 +1948,8 @@
    ],
    "n": 5,
    "a": "A",
-   "shuffle": true
+   "shuffle": true,
+   "freq": 2
   },
   {
    "id": "OLD-T057",
@@ -1975,7 +1986,7 @@
    "n": 4,
    "a": "A",
    "shuffle": true,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I001",
@@ -2013,7 +2024,8 @@
    "img": "old_003.jpg",
    "labeled": false,
    "conf": "kontrola",
-   "note": null
+   "note": null,
+   "freq": 4
   },
   {
    "id": "OLD-I004",
@@ -2026,7 +2038,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Mezní rozměry se měří od společné základny: dmax k horní, dmin k dolní hranici tolerančního pole.",
-   "freq": 7
+   "freq": 11
   },
   {
    "id": "OLD-I005",
@@ -2039,7 +2051,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Nefunkční díry: počet a průměr, roztečná kružnice bez tolerance, úhly se nekótují.",
-   "freq": 8
+   "freq": 13
   },
   {
    "id": "OLD-I006",
@@ -2052,7 +2064,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "U f je základní úchylkou horní es – zůstane, f7 je jen větší směrem dolů.",
-   "freq": 5
+   "freq": 9
   },
   {
    "id": "OLD-I007",
@@ -2065,7 +2077,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Ø20h7 – malé písmeno pro hřídel.",
-   "freq": 5
+   "freq": 6
   },
   {
    "id": "OLD-I008",
@@ -2078,7 +2090,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 8
+   "freq": 12
   },
   {
    "id": "OLD-I009",
@@ -2091,7 +2103,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 4
+   "freq": 6
   },
   {
    "id": "OLD-I010",
@@ -2104,7 +2116,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-I011",
@@ -2117,7 +2129,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 5
+   "freq": 6
   },
   {
    "id": "OLD-I012",
@@ -2130,7 +2142,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 4
+   "freq": 7
   },
   {
    "id": "OLD-I013",
@@ -2143,7 +2155,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Nefunkční díry bez tolerancí a rámečků.",
-   "freq": 4
+   "freq": 8
   },
   {
    "id": "OLD-I014",
@@ -2169,7 +2181,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 4
+   "freq": 9
   },
   {
    "id": "OLD-I016",
@@ -2182,7 +2194,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Normalizovaný kuželový kolík má kuželovitost 1:50.",
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "OLD-I019",
@@ -2195,7 +2207,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "U r je základní úchylkou dolní ei – spodní hrana zůstane, r7 je vyšší.",
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "OLD-I020",
@@ -2208,7 +2220,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "⌖ Ø0,16 Ⓜ A",
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "OLD-I021",
@@ -2221,7 +2233,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-I023",
@@ -2234,7 +2246,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 3
+   "freq": 4
   },
   {
    "id": "OLD-I025",
@@ -2260,7 +2272,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-I027",
@@ -2273,7 +2285,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 4
   },
   {
    "id": "OLD-I028",
@@ -2286,7 +2298,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Tr = lichoběžníkový rovnoramenný, 30°.",
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "OLD-I029",
@@ -2299,7 +2311,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 7
+   "freq": 8
   },
   {
    "id": "OLD-I030",
@@ -2312,7 +2324,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": "Ra se předepisuje jako horní mez (pravidlo 16 %) nebo max – přesnou hodnotu předepsat nelze.",
-   "freq": 3
+   "freq": 4
   },
   {
    "id": "OLD-I031",
@@ -2325,7 +2337,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-I032",
@@ -2337,7 +2349,8 @@
    "img": "old_032.jpg",
    "labeled": false,
    "conf": "kontrola-zvolená",
-   "note": "H7 od nulové čáry nahoru (vyšší než IT6), f6 pod nulovou čarou."
+   "note": "H7 od nulové čáry nahoru (vyšší než IT6), f6 pod nulovou čarou.",
+   "freq": 2
   },
   {
    "id": "OLD-I033",
@@ -2349,7 +2362,8 @@
    "img": "old_033.jpg",
    "labeled": false,
    "conf": "kontrola-zvolená",
-   "note": "m6 nad nulovou čarou, překrývá se s H7 (přechodné)."
+   "note": "m6 nad nulovou čarou, překrývá se s H7 (přechodné).",
+   "freq": 2
   },
   {
    "id": "OLD-I034",
@@ -2362,7 +2376,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Takto to hodnotí zkouškový systém. Ve skriptech je u normalizovaného zápichu uveden i odkaz na normu.",
-   "freq": 2
+   "freq": 6
   },
   {
    "id": "OLD-I035",
@@ -2388,7 +2402,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-I037",
@@ -2401,7 +2415,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "p6 leží nad nulovou čarou. F8 má být nad, g6 pod, R7 pod, H7 začíná na nulové čáře.",
-   "freq": 2
+   "freq": 6
   },
   {
    "id": "OLD-I038",
@@ -2414,7 +2428,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-I039",
@@ -2453,7 +2467,7 @@
    "labeled": false,
    "conf": "riešenie",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-I043",
@@ -2466,7 +2480,7 @@
    "labeled": false,
    "conf": "riešenie",
    "note": "Pole kruhovitosti = mezikruží dvou soustředných kružnic.",
-   "freq": 4
+   "freq": 6
   },
   {
    "id": "OLD-I044",
@@ -2479,7 +2493,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 4
   },
   {
    "id": "OLD-I046",
@@ -2492,7 +2506,7 @@
    "labeled": false,
    "conf": "riešenie",
    "note": "Stejný stupeň přesnosti (stejná výška pole), s má větší základní úchylku – pole je výš.",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-I047",
@@ -2505,7 +2519,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I048",
@@ -2518,7 +2532,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I050",
@@ -2531,7 +2545,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 4
+   "freq": 5
   },
   {
    "id": "OLD-I051",
@@ -2544,7 +2558,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 4
+   "freq": 5
   },
   {
    "id": "OLD-I052",
@@ -2557,7 +2571,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I053",
@@ -2570,7 +2584,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I054",
@@ -2583,7 +2597,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-I055",
@@ -2596,7 +2610,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I057",
@@ -2609,7 +2623,7 @@
    "labeled": false,
    "conf": "kontrola",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I059",
@@ -2622,7 +2636,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 5
   },
   {
    "id": "OLD-I060",
@@ -2635,7 +2649,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": "Rovinnost se předepisuje bez základny.",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-I061",
@@ -2648,7 +2662,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-I062",
@@ -2661,7 +2675,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 4
   },
   {
    "id": "OLD-I063",
@@ -2687,7 +2701,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 4
   },
   {
    "id": "OLD-I066",
@@ -2700,7 +2714,7 @@
    "labeled": false,
    "conf": "riešenie",
    "note": "Pmax = horní mezní rozměr hřídele − dolní mezní rozměr díry.",
-   "freq": 3
+   "freq": 4
   },
   {
    "id": "OLD-I067",
@@ -2726,7 +2740,7 @@
    "labeled": false,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "OLD-I069",
@@ -2765,7 +2779,7 @@
    "labeled": false,
    "conf": "riešenie",
    "note": "H7 od nulové čáry nahoru, f7 pod nulovou čarou.",
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-I073",
@@ -2811,7 +2825,7 @@
    "img": "oldp_001.jpg",
    "conf": "kontrola-zvolená",
    "note": "Stejně odpověděli tři studenti v různých testech.",
-   "freq": 4
+   "freq": 8
   },
   {
    "id": "OLD-P002",
@@ -2831,7 +2845,7 @@
    "img": "oldp_002.jpg",
    "conf": "kontrola",
    "note": "Uložení s vůlí.",
-   "freq": 3
+   "freq": 6
   },
   {
    "id": "OLD-P003",
@@ -2851,7 +2865,7 @@
    "img": "oldp_003.jpg",
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-P004",
@@ -2871,7 +2885,7 @@
    "img": "oldp_004.jpg",
    "conf": "kontrola",
    "note": "◎ Ø0,1 Ⓜ, čep Ø70 0/−0,1 → Tmax = 0,1 + 0,1 = 0,2 mm",
-   "freq": 4
+   "freq": 6
   },
   {
    "id": "OLD-P005",
@@ -2891,7 +2905,7 @@
    "img": "oldp_005.jpg",
    "conf": "riešenie",
    "note": "4×Ø6,6 +0,2/0, ⌖ Ø0,2 Ⓜ → 0,2 + 0,2 = 0,4",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-P006",
@@ -2911,7 +2925,7 @@
    "img": "oldp_006.jpg",
    "conf": "riešenie",
    "note": "Ø8,4 +0,2/0, ⌖ Ø0,3 Ⓜ → 0,3 + 0,2 = 0,5",
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-P007",
@@ -2931,7 +2945,7 @@
    "img": "oldp_007.jpg",
    "conf": "riešenie",
    "note": "Přechodné uložení – drží, ale dá se vysunout silou.",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-V001",
@@ -2971,7 +2985,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 5
+   "freq": 7
   },
   {
    "id": "OLD-X002",
@@ -2990,7 +3004,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 4
+   "freq": 9
   },
   {
    "id": "OLD-X003",
@@ -3027,7 +3041,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 3
+   "freq": 7
   },
   {
    "id": "OLD-X005",
@@ -3046,7 +3060,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": "Přímost, kruhovitost, rovinnost.",
-   "freq": 2
+   "freq": 5
   },
   {
    "id": "OLD-X006",
@@ -3065,7 +3079,7 @@
    "shuffle": true,
    "conf": "kontrola",
    "note": "Normální délka zašroubování se neuvádí; díra = velké H.",
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-X007",
@@ -3084,7 +3098,7 @@
    "shuffle": true,
    "conf": "kontrola",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-X008",
@@ -3103,7 +3117,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "r6 pro Ø45: ei = +0,034, IT6 = 0,016 → es = +0,050.",
-   "freq": 6
+   "freq": 9
   },
   {
    "id": "OLD-X009",
@@ -3122,7 +3136,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Rovnoběžnost, souosost a sklon vždy vyžadují základnu.",
-   "freq": 2
+   "freq": 3
   },
   {
    "id": "OLD-X010",
@@ -3160,7 +3174,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-X012",
@@ -3179,7 +3193,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-X013",
@@ -3198,7 +3212,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "OLD-X014",
@@ -3217,7 +3231,7 @@
    "shuffle": true,
    "conf": "kontrola-zvolená",
    "note": null,
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "OLD-X015",
@@ -3255,7 +3269,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Geometrické tolerance jsou vždy délkové (šířka tolerančního pole v mm), i u sklonu.",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-X017",
@@ -3293,7 +3307,7 @@
    "shuffle": true,
    "conf": "kontrola",
    "note": "IT11 pro 6 mm = 0,075 → 0,024 + 0,075 = 0,099",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "OLD-W001",
@@ -3394,7 +3408,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "⌀45g6 = 44,975 … 44,991. Hriadeľ 45,021 je väčší – materiál sa dá ešte odobrať (oprava dodatočným obrobením)."
+   "note": "⌀45g6 = 44,975 … 44,991. Hriadeľ 45,021 je väčší – materiál sa dá ešte odobrať (oprava dodatočným obrobením).",
+   "freq": 2
   },
   {
    "id": "PDF-T004",
@@ -3413,7 +3428,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Prvá značka (4h) = stredný priemer, druhá (6h) = veľký priemer skrutky. Pri matici (napr. 4H5H) je to stredný a malý priemer.",
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "PDF-T005",
@@ -3450,7 +3465,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "kontrola-zvolená",
-   "note": "Metrický závit základnej rady M24 má rozstup P = 3 mm."
+   "note": "Metrický závit základnej rady M24 má rozstup P = 3 mm.",
+   "freq": 3
   },
   {
    "id": "PDF-T007",
@@ -3468,7 +3484,7 @@
    "a": "A",
    "shuffle": true,
    "conf": "kontrola-zvolená",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T008",
@@ -3523,7 +3539,7 @@
    "shuffle": true,
    "conf": "kľúč",
    "note": "Všeobecné tolerancie (ISO 2768) platia len pre netolerované (nefunkčné) rozmery.",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "PDF-T011",
@@ -3652,7 +3668,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Lichobežníkové, ploché a oblé závity sú pohybové; spojovacie sú metrické, Whitworthove a rúrkové."
+   "note": "Lichobežníkové, ploché a oblé závity sú pohybové; spojovacie sú metrické, Whitworthove a rúrkové.",
+   "freq": 2
   },
   {
    "id": "PDF-T018",
@@ -3669,7 +3686,8 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "conf": "riešenie"
+   "conf": "riešenie",
+   "freq": 3
   },
   {
    "id": "PDF-T019",
@@ -3687,7 +3705,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Výbeh je neúplne vytvorený závit na konci (nábeh/zrezanie nástroja); bežne sa nekreslí ani nekótuje."
+   "note": "Výbeh je neúplne vytvorený závit na konci (nábeh/zrezanie nástroja); bežne sa nekreslí ani nekótuje.",
+   "freq": 2
   },
   {
    "id": "PDF-T020",
@@ -3705,7 +3724,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Pozičná tolerancia ⌖ s ⌀ pred hodnotou → pole osi je valec ⌀0,1 (pri súradnicovom kótovaní s ± by to bol kváder)."
+   "note": "Pozičná tolerancia ⌖ s ⌀ pred hodnotou → pole osi je valec ⌀0,1 (pri súradnicovom kótovaní s ± by to bol kváder).",
+   "freq": 2
   },
   {
    "id": "PDF-T021",
@@ -3723,7 +3743,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "S20x4 = pílový závit. Ľavý závit sa značí LH (M20x1-LH), lichobežníkový Tr…, rúrkový G1/2."
+   "note": "S20x4 = pílový závit. Ľavý závit sa značí LH (M20x1-LH), lichobežníkový Tr…, rúrkový G1/2.",
+   "freq": 5
   },
   {
    "id": "PDF-T022",
@@ -3741,7 +3762,7 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T023",
@@ -3777,7 +3798,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Pozičná tolerancia osi s ⌀ pred hodnotou → tolerančné pole je valec s priemerom t."
+   "note": "Pozičná tolerancia osi s ⌀ pred hodnotou → tolerančné pole je valec s priemerom t.",
+   "freq": 2
   },
   {
    "id": "PDF-T025",
@@ -3814,7 +3836,7 @@
    "shuffle": true,
    "conf": "kľúč",
    "note": "6e je platná tolerančná trieda skrutky (stupeň 6, poloha e).",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "PDF-T027",
@@ -3851,7 +3873,7 @@
    "shuffle": true,
    "conf": "kľúč",
    "note": "V rámčeku sú teoreticky presné rozmery, pomocné rozmery sú v zátvorke.",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T029",
@@ -3868,7 +3890,8 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "conf": "riešenie"
+   "conf": "riešenie",
+   "freq": 3
   },
   {
    "id": "PDF-T030",
@@ -3887,7 +3910,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Jemná rozteč sa uvádza (x1), tolerančná trieda skrutky s vôľou je 6g (stupeň pred písmenom).",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T031",
@@ -3904,7 +3927,8 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "conf": "riešenie"
+   "conf": "riešenie",
+   "freq": 2
   },
   {
    "id": "PDF-T032",
@@ -3922,7 +3946,7 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T033",
@@ -3941,7 +3965,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Pomocné (informatívne) rozmery v zátvorke a teoreticky presné rozmery v rámčeku sa netolerujú.",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "PDF-T034",
@@ -3958,7 +3982,8 @@
    "n": 5,
    "a": "A",
    "shuffle": true,
-   "conf": "riešenie"
+   "conf": "riešenie",
+   "freq": 3
   },
   {
    "id": "PDF-T035",
@@ -3976,7 +4001,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "i = 0,45·∛D + 0,001·D, kde D je výpočtový (geometrický stredný) rozmer rozsahu."
+   "note": "i = 0,45·∛D + 0,001·D, kde D je výpočtový (geometrický stredný) rozmer rozsahu.",
+   "freq": 2
   },
   {
    "id": "PDF-T036",
@@ -3994,7 +4020,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Pri H je dolná úchylka EI = 0, mení sa len horná úchylka ES."
+   "note": "Pri H je dolná úchylka EI = 0, mení sa len horná úchylka ES.",
+   "freq": 2
   },
   {
    "id": "PDF-T037",
@@ -4012,7 +4039,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "IT = k·i, pričom i závisí od rozsahu rozmerov (tabuľkovo po skokoch, nie spojito)."
+   "note": "IT = k·i, pričom i závisí od rozsahu rozmerov (tabuľkovo po skokoch, nie spojito).",
+   "freq": 2
   },
   {
    "id": "PDF-T038",
@@ -4031,7 +4059,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "F, G = vôľa; M, N = prechodné; R (a ďalej P…ZC) = presah.",
-   "freq": 1
+   "freq": 3
   },
   {
    "id": "PDF-T039",
@@ -4049,7 +4077,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "ISO 2768-1: triedy f (jemná), m (stredná), c (hrubá), v (veľmi hrubá)."
+   "note": "ISO 2768-1: triedy f (jemná), m (stredná), c (hrubá), v (veľmi hrubá).",
+   "freq": 2
   },
   {
    "id": "PDF-T040",
@@ -4067,7 +4096,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Tolerancie orientácie (smeru): rovnobežnosť ∥, kolmosť ⊥, sklon ∠."
+   "note": "Tolerancie orientácie (smeru): rovnobežnosť ∥, kolmosť ⊥, sklon ∠.",
+   "freq": 2
   },
   {
    "id": "PDF-T041",
@@ -4086,7 +4116,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "i = 0,45·∛D + 0,001·D [µm].",
-   "freq": 2
+   "freq": 4
   },
   {
    "id": "PDF-T042",
@@ -4104,7 +4134,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Index „max“ = pravidlo max (ISO 4288) – žiadna nameraná hodnota nesmie limit prekročiť; bez „max“ platí pravidlo 16 %."
+   "note": "Index „max“ = pravidlo max (ISO 4288) – žiadna nameraná hodnota nesmie limit prekročiť; bez „max“ platí pravidlo 16 %.",
+   "freq": 2
   },
   {
    "id": "PDF-T043",
@@ -4123,7 +4154,7 @@
    "shuffle": true,
    "conf": "riešenie",
    "note": "Jednotná diera = H (EI = 0).",
-   "freq": 1
+   "freq": 2
   },
   {
    "id": "PDF-T044",
@@ -4141,7 +4172,8 @@
    "a": "A",
    "shuffle": true,
    "conf": "riešenie",
-   "note": "Valcovitosť ⌭ – pole medzi dvoma súosovými valcami vzdialenými o t (kruhovitosť = medzikružie v jednom reze)."
+   "note": "Valcovitosť ⌭ – pole medzi dvoma súosovými valcami vzdialenými o t (kruhovitosť = medzikružie v jednom reze).",
+   "freq": 2
   },
   {
    "id": "PDF-V001",
@@ -4152,8 +4184,491 @@
    "conf": "riešenie",
    "note": "Vŕtak pre M10 (P = 1,5): ⌀8,5 mm (d − P); malý priemer matice D1 = 8,376 mm.",
    "freq": 2
+  },
+  {
+   "id": "FOT-T001",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o „posunutém tolerančním poli“.",
+   "opts": [
+    "Vyjadřuje, že toleranční pole geometrické tolerance je posunuto vně součásti, ve směru součásti sdružené. Posun se kótuje a značí značkou Ⓟ.",
+    "Znamená závislost tolerance tvaru na toleranci rozměru.",
+    "Je to nesmysl.",
+    "Termín je nesprávný, polohu tolerančního pole určuje základní úchylka.",
+    "Označí se značkou Ⓜ."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-T002",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o základní toleranci.",
+   "opts": [
+    "Základní tolerance je číselná hodnota stanovená toleranční soustavou pro určitý dílčí rozsah rozměrů a pro určitý stupeň přesnosti.",
+    "Je dána vztahem i = 0,45∛D + 0,001D.",
+    "Je totéž co stupeň přesnosti.",
+    "ITn je podle ISO součin toleranční jednotky „i“, tolerance „T“ a úchylky „n“.",
+    "Určuje přesnou polohu tolerančního pole vzhledem k nulové čáře."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 3
+  },
+  {
+   "id": "FOT-T003",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Číselné hodnoty tolerancí tvaru jsou dány:",
+   "opts": [
+    "Jako určitá část číselné hodnoty tolerance rozměru.",
+    "Desetinásobkem struktury povrchu.",
+    "Určitým poměrem k hodnotě struktury povrchu plochy.",
+    "Stejným stupněm přesnosti jako tolerance rozměru.",
+    "Drsností povrchu a technologickými možnostmi."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T004",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Velikosti a tvary tolerančních polí (tolerančních prostorů) jednotlivých geometrických tolerancí jsou na výkrese určeny:",
+   "opts": [
+    "V tolerančním rámečku u příslušného tolerovaného prvku číselnou hodnotou, která se udává v mm, a případně značkou ⌀.",
+    "Číselnou hodnotou v µm v tolerančním rámečku.",
+    "Jednotnou poznámkou o netolerovaných rozměrech nad popisovým polem.",
+    "Tvarem tolerovaného geometrického prvku a velikostí tolerance rozměru.",
+    "Hodnotou v tolerančním rámečku, která má stejný jmenovitý tvar i stejnou jednotku jako tolerovaný rozměr."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T005",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Charakteristika struktury povrchu Ra je definována vztahem:",
+   "opts": [
+    "Ra = 1/lr · ∫|Z(x)| dx",
+    "Ra = 0,45∛D + 0,001D",
+    "Ra = 1/lr · ∫(y1 + y2 + … + yn)/n",
+    "Rs = (Rz + Rm + Sm + Ra)/Tp",
+    "Ra = (R1 + R2 + … + R10)/10"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-T006",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "V systému tolerancí a uložení metrického závitu jsou tolerovány střední a malý průměr závitu matice a velký a střední průměr závitu šroubu ve stupních přesnosti podle řádku:",
+   "opts": [
+    "V nejednotných stupních přesnosti, téměř pro každý z tolerovaných průměrů je jiný rozsah stupňů přesnosti.",
+    "01, 0, 1, 2, 3, … 18",
+    "V libovolných stupních přesnosti, určených z toleranční jednotky.",
+    "1 až 12",
+    "28 stupňů přesnosti"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T007",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Pojistné matice se čtyřmi drážkami (KM matice) a pojistné podložky s přímým ozubem (MB podložky) slouží:",
+   "opts": [
+    "K axiálnímu zajištění polohy součásti na hřídeli.",
+    "K axiálnímu zajištění součásti na hřídeli a v díře.",
+    "Po dotažení na předepsanou hodnotu kroutícího momentu k jeho přenosu.",
+    "K vytvoření rozebíratelného spoje.",
+    "K axiálnímu zajištění součásti v díře."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T008",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Toleranční značka metrického závitu -6g (např. M40-6g) vyjadřuje:",
+   "opts": [
+    "Vzdálenost tolerance od základního profilu závitu a velikost tolerance středního a velkého průměru závitu šroubu kolmo k ose šroubu.",
+    "Špatný zápis tolerance, správně má být M40-g6.",
+    "Základní úchylku g a šířku tolerančního intervalu na myšleném válci malého průměru závitu šroubu.",
+    "Normalizovanou toleranci IT6 a základní úchylku g rozteče závitu a profil M.",
+    "Polohu tolerance g a výšku tolerančního intervalu kolmo k profilu závitu."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T009",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Na čepu, který je dotažením matice nehybně upevněn do rámu, se otáčí kotouč. Z nabídnutých uložení vyberte takové, které umožní otáčení kotouče na čepu s malou vůlí.",
+   "opts": [
+    "H7/f6",
+    "K7/h6",
+    "P9/h9",
+    "H7/j6",
+    "H12/h12"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "Pohyblivé uloženie s malou vôľou v sústave jednotnej diery: H7/f6.",
+   "freq": 1
+  },
+  {
+   "id": "FOT-T010",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Z následujících uložení vyberte uložení s velkou vůlí, předepsané v soustavě jednotného hřídele.",
+   "opts": [
+    "B12/h12",
+    "H7/h6",
+    "Z10/h9",
+    "P9/h9",
+    "H12/c12"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "Jednotný hriadeľ = h; veľká vôľa = A, B, C: B12/h12.",
+   "freq": 1
+  },
+  {
+   "id": "FOT-T011",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Kladka se otáčí na čepu, který se v ramenech vidlice nesmí protáčet. Vyberte vhodné uložení čepu v ramenech vidlice.",
+   "opts": [
+    "H7/r6",
+    "K7/h6",
+    "H8/p6",
+    "H7/m6",
+    "H7/js6"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "Čap sa v ramenách nesmie pretáčať: lisované uloženie H7/r6.",
+   "freq": 1
+  },
+  {
+   "id": "FOT-T012",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o metodách promítání:",
+   "opts": [
+    "Názvy pohledů podle metody 3 jsou shodné s názvy pohledů podle metody 1, tj. podle směru pohledu pozorovatele.",
+    "Podle metody 1 je přednostní pohled zepředu a pohled zprava.",
+    "Metoda 3 se na výkresech pro potřeby podniků v ČR označí nad příslušným pohledem značkou metody.",
+    "Žádná odpověď není správná.",
+    "Je-li součást zobrazena podle metody 1, smí být podle metody 3 zobrazen jen jeden pohled."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T013",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Označení oceli 11 523 platí pro:",
+   "opts": [
+    "Ocel konstrukční nelegovanou s pevností v tahu 520 MPa se zaručenou svařitelností.",
+    "Ocel na odlitky se zaručenou pevností 230 MPa.",
+    "Ocel konstrukční nelegovanou s obsahem 0,2 % C.",
+    "Ocel konstrukční se zaručenou svařitelností a s obsahem 0,5 % C.",
+    "Ocel k tváření legovanou s max. 5 % legujících prvků."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "11 = nelegovaná konštrukčná oceľ, 52 = pevnosť 520 MPa, posledná číslica = zaručená zvariteľnosť.",
+   "freq": 1
+  },
+  {
+   "id": "FOT-T014",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o kótování:",
+   "opts": [
+    "Kótování musí zajistit správnou funkci předmětu a současně být úplné, jednoznačné, přehledné a odpovídat předpokládané technologii.",
+    "Kótování musí být přehledné, úplné a jednoduché a v systému uložení základní díry.",
+    "Aby kótování odpovídalo zajištění funkce a výrobnímu postupu, musí být všechny rozměry ve všech pohledech úplně zakótovány.",
+    "Vždy musí být splněna úplnost a jednoznačnost kótování. Hlediska funkční a technologická se zohledňují podle sériovosti výroby.",
+    "Kótování rozměrů na výkrese musí zajistit správnou funkci. Jednoznačnost a úplnost nemusí být dodržena."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T015",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Na výkrese je předepsáno ⌀65s6. Rozhodněte o správnosti vyrobené součásti, jestliže kontrola naměřila ⌀65,097 mm.",
+   "opts": [
+    "K jednoznačnému rozhodnutí potřebuji tabulky číselných hodnot mezních úchylek.",
+    "Součást je špatná, ale dá se opravit dalším obráběním.",
+    "Součást je správná.",
+    "Nemohu posoudit, protože není dáno celé uložení.",
+    "Součást je zmetková a nedá se opravit."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "s6 pre ⌀65 je +0,053/+0,072, takže 65,097 je nad hornou medzou (opraviteľný zmetok). V overenom kľúči k ⌀47K7 však zsuk za správne berie „nemám tabulky“; preto táto odpoveď.",
+   "freq": 2
+  },
+  {
+   "id": "FOT-T016",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Na výkrese je předepsáno ⌀38g8. Na hotové součásti bylo naměřeno ⌀38,001. Rozhodněte, zda je součást vyrobena správně.",
+   "opts": [
+    "Součást je zmetková, opravitelná.",
+    "Nelze rozhodnout.",
+    "Součást je vyrobena správně.",
+    "Součást je neopravitelný zmetek.",
+    "K rozhodnutí musím mít tabulky."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": "Všetky úchylky g sú záporné, hriadeľ ⌀38,001 je nad menovitým rozmerom, teda väčší než horná medza: dá sa ešte obrobiť.",
+   "freq": 1
+  },
+  {
+   "id": "FOT-T017",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Úchylka tvaru Δ je:",
+   "opts": [
+    "Definovaná jako největší naměřená vzdálenost bodů skutečné plochy od plochy obalové (měřeno ve směru normály).",
+    "Odvozena z tolerance rozměru, Δ = ½ ITn.",
+    "Určena největší vzdáleností bodů skutečného povrchu od jmenovité plochy.",
+    "Chybný pojem.",
+    "Největší vzdálenost jmenovitého rozměru od plochy obalové."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T018",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o litinách.",
+   "opts": [
+    "Tvárná litina má oproti šedé litině vyšší pevnost v tahu, je tvárná a dá se svařovat.",
+    "Šedá litina má heterogenní strukturu: tvrdý povrch a houževnaté jádro.",
+    "Svařitelnost šedé litiny je špatná, ale dá se zlepšit kalením.",
+    "Temperovaná litina je velmi tvrdá a neobrobitelná.",
+    "Bílá litina je velmi měkká a velmi dobře obrobitelná."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-T019",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o závitech.",
+   "opts": [
+    "Podle polohy profilu závitu vzhledem k základnímu tělesu se rozlišuje závit vnější a vnitřní.",
+    "Podle tvaru profilu závitu se rozlišuje závit spojovací, pohybový a pevný.",
+    "Podle počtu závitových ploch na stoupání Ph se rozlišují závity jednoduché a složité.",
+    "Podle smyslu vinutí se rozlišují závity pravé, levé a dvojchodé.",
+    "Podle tvaru závitového profilu se rozlišuje matice a šroub."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T020",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Podle ČSN pro značení hutních polotovarů platí značka:",
+   "opts": [
+    "□ pro tyč čtvercového průřezu",
+    "⊔ pro tyč profilu „U“",
+    "○ pro trubku kruhového průřezu",
+    "▭ pro plech tlustý",
+    "⊥ pro tyč profilu „I“"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-T021",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Podle ČSN značení profilového materiálu platí značka:",
+   "opts": [
+    "□ pro tyč čtvercového průřezu",
+    "⊔ pro tyč profilu „U“",
+    "▭ pro plech tlustý",
+    "□ pro tyč čtvercového a obdélníkového průřezu",
+    "○ pro kruhovou trubku"
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "riešenie",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-T022",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte správné tvrzení o základní úchylce.",
+   "opts": [
+    "Základní úchylka určuje polohu tolerančního pole a značí se písmenem.",
+    "Je to vždy dolní úchylka.",
+    "Roste s třetí odmocninou jmenovitého rozměru.",
+    "Je dána velikostí základní tolerance.",
+    "Je to vždy horní úchylka."
+   ],
+   "n": 5,
+   "a": "A",
+   "shuffle": true,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-I001",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Tolerance kruhovitosti je správně znázorněna na obrázku:",
+   "n": 5,
+   "a": "B",
+   "img": "fot_001.jpg",
+   "labeled": false,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-I002",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Obalová kružnice a úchylka kruhovitosti jsou správně na obrázku:",
+   "n": 5,
+   "a": "B",
+   "img": "fot_002.jpg",
+   "labeled": false,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 1
+  },
+  {
+   "id": "FOT-I003",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Krycí víko skříně je připevněno čtyřmi šrouby. Vyberte správné okótování polohy děr pro šrouby.",
+   "n": 5,
+   "a": "D",
+   "img": "fot_003.jpg",
+   "labeled": false,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 3
+  },
+  {
+   "id": "FOT-I004",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Na kterém obrázku je správné zobrazení a zakótování vnitřního závitu a jeho ukončení?",
+   "n": 5,
+   "a": "B",
+   "img": "fot_004.jpg",
+   "labeled": false,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 2
+  },
+  {
+   "id": "FOT-I005",
+   "src": "fotky 1K (Desktop/1K, 2025/26)",
+   "type": "choice",
+   "q": "Vyberte obrázek bez hrubých chyb v zobrazování, kótování, tolerování rozměrů nebo značení drsnosti povrchu.",
+   "n": 5,
+   "a": "B",
+   "img": "fot_005.jpg",
+   "labeled": false,
+   "conf": "kontrola",
+   "note": null,
+   "freq": 1
   }
  ],
  "freq_tests": 46,
- "freq_note": "freq = v koľkých z 46 zachytených testov (fotky _zk + staré PDF) sa otázka objavila; automatické párovanie podľa OCR, otázky s rovnakým zadaním a rôznymi obrázkami sa nepočítajú."
+ "freq_note": "freq = v koľkých z 46 zachytených testov (fotky _zk + staré PDF) sa otázka objavila; automatické párovanie podľa OCR, otázky s rovnakým zadaním a rôznymi obrázkami sa nepočítajú. Doplnené fotky 1K (Desktop/1K, 522 unikátnych): freq zvýšené o počet fotiek s danou otázkou (rôzni študenti, presný počet testov nie je známy); nové otázky FOT-*."
 }

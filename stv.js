@@ -131,6 +131,15 @@
       }
     },
 
+    // ďalšie zariadenie: kód z /appka, profil sa nájde podľa prepojeného Discordu
+    async login(code) {
+      const j = await call("login", { code });
+      set(LS.profile, { nick: j.nick, token: j.token, skipped: false, error: null });
+      set(LS.me, null); emit();
+      STV.sync().catch(() => {});
+      return j;
+    },
+
     async link(code) {
       const p = get(LS.profile, null) || {};
       if (!p.token) await STV.sync();

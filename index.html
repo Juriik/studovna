@@ -128,6 +128,7 @@ ol { margin: 0; padding-left: 20px; } ol li { margin: 4px 0; }
   <p class="note" style="margin:0 0 6px" id="d-text">Zadaj prezývku, pod ktorou budeš v rebríčku. Učiť sa dá aj bez nej.</p>
   <input id="d-in" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="prezývka">
   <p class="err" id="d-err"></p>
+  <p class="note" style="margin:0 0 8px" id="d-alt"><a href="#" id="d-login">Už mám profil, prihlásiť sa kódom z Discordu</a></p>
   <div class="row"><button class="quiet" id="d-no" type="button">Neskôr</button><button id="d-ok" type="button">Uložiť</button></div>
 </div></div>
 <script src="stv.js"></script>
@@ -289,21 +290,25 @@ function renderProfile() {
 function openDlg(mode) {
   dlgMode = mode;
   const p = STV.profile() || {};
-  $("d-title").textContent = mode === "link" ? "Prepojiť s Discordom" : (p.nick ? "Zmeniť prezývku" : "Ako ti máme hovoriť?");
+  const code = mode !== "nick";
+  $("d-title").textContent = mode === "link" ? "Prepojiť s Discordom" : mode === "login" ? "Prihlásiť sa do svojho profilu"
+                                            : (p.nick ? "Zmeniť prezývku" : "Ako ti máme hovoriť?");
   $("d-text").textContent = mode === "link" ? "V Discorde napíš /appka a opíš sem 6-miestny kód. Body z appky ti potom pôjdu aj do XP v bote."
+                          : mode === "login" ? "Profil už máš prepojený s Discordom? Napíš tam /appka a opíš sem 6-miestny kód. Prihlási ťa aj na tomto zariadení."
                                             : "Zadaj prezývku, pod ktorou budeš v rebríčku. Učiť sa dá aj bez nej.";
-  $("d-in").value = mode === "link" ? "" : (p.rename || p.nick || "");
-  $("d-in").placeholder = mode === "link" ? "napr. K7PX2M" : "prezývka";
-  $("d-in").maxLength = mode === "link" ? 6 : 20;
+  $("d-in").value = code ? "" : (p.rename || p.nick || "");
+  $("d-in").placeholder = code ? "napr. K7PX2M" : "prezývka";
+  $("d-in").maxLength = code ? 6 : 20;
+  $("d-alt").hidden = mode !== "nick" || !!p.token;
   $("d-err").textContent = mode === "nick" && p.error ? p.error : "";
   $("dlg").hidden = false; setTimeout(() => $("d-in").focus(), 50);
 }
 $("d-no").onclick = () => { if (dlgMode === "nick" && !(STV.profile() || {}).nick) STV.skip(); $("dlg").hidden = true; };
 $("d-ok").onclick = async () => {
   const v = $("d-in").value.trim();
-  if (dlgMode === "link") {
+  if (dlgMode !== "nick") {
     $("d-err").textContent = "";
-    try { await STV.link(v); $("dlg").hidden = true; renderProfile(); loadBoard(); }
+    try { await (dlgMode === "login" ? STV.login(v) : STV.link(v)); $("dlg").hidden = true; renderProfile(); loadBoard(); }
     catch (e) { $("d-err").textContent = e.message; }
     return;
   }
@@ -319,6 +324,7 @@ $("d-ok").onclick = async () => {
 $("d-in").addEventListener("keydown", e => { if (e.key === "Enter") $("d-ok").click(); });
 $("p-edit").onclick = () => openDlg("nick");
 $("p-link").onclick = () => openDlg("link");
+$("d-login").onclick = e => { e.preventDefault(); openDlg("login"); };
 
 function seg(id, attr, val) { for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset[attr] === val)); }
 $("seg-p").onclick = e => { const b = e.target.closest("button"); if (!b) return; bP = b.dataset.p; seg("seg-p", "p", bP); loadBoard(); };
