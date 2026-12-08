@@ -621,6 +621,7 @@ function finishExam(app, timeout) {
   for (const it of exam.items) {
     const ok = it.ch !== null && it.perm[it.ch] === Q[it.id].c;
     it.ok = ok;
+    if (it.ch === null) continue;               // nezodpovedané sa nerátajú ako videné ani ako chyba
     if (!state[it.id]) state[it.id] = { b: -1, d: 0, n: 0, w: 0, l: 0, x: 0, first: now() };
     grade(it.id, ok);
   }
@@ -806,12 +807,19 @@ function route() {
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 // pokrok stiahnutý z iného zariadenia
 window.addEventListener("stv-progress", () => {
-  state = lsGet("ppl.state", {}); settings = Object.assign(settings, lsGet("ppl.settings", {}));
+  state = loadState(); settings = Object.assign(settings, lsGet("ppl.settings", {}));
   if (DATA && ["", "#prehled"].includes(location.hash)) route();
 });
 
+// záznam s n = 0 znamená „vymazané“ (napr. omylom spustený test), appka ho berie ako nevidenú otázku
+function loadState() {
+  const s = lsGet("ppl.state", {});
+  for (const k in s) if (!s[k] || !s[k].n) delete s[k];
+  return s;
+}
+
 async function load() {
-  state = lsGet("ppl.state", {});
+  state = loadState();
   settings = Object.assign(settings, lsGet("ppl.settings", {}));
   try {
     const res = await fetch("data/questions.json");

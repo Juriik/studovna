@@ -363,7 +363,7 @@ function viewTest(app) {
   $("#prev").onclick = () => go(exam.cur - 1); $("#nxt").onclick = () => go(exam.cur + 1);
   $("#end").onclick = () => { $("#conf").innerHTML = `<div class="panel row"><span>Nezodpovedaných: ${EXAM_N - doneN}. Odovzdať?</span><button class="btn primary" id="yes">Áno</button></div>`;
     $("#yes").onclick = finish; };
-  function finish() { clearInterval(tick); exam.finished = now(); if (window.STV) STV.examStart(); for (const x of exam.items) { x.ok = isCorrect(x, x.chosen != null ? x.chosen : x.given || ""); x.done = true; grade(x.id, x.ok); } if (window.STV) STV.exam("1k", exam.items.filter(x => x.ok).length, exam.items.length); lsSet("1k.exam", exam); viewTest(app); }
+  function finish() { clearInterval(tick); exam.finished = now(); if (window.STV) STV.examStart(); for (const x of exam.items) { x.ok = isCorrect(x, x.chosen != null ? x.chosen : x.given || ""); x.done = true; if (x.chosen != null || (x.given || "") !== "") grade(x.id, x.ok); } if (window.STV) STV.exam("1k", exam.items.filter(x => x.ok).length, exam.items.length); lsSet("1k.exam", exam); viewTest(app); }
   const up = () => { const left = Math.round((exam.start + EXAM_MIN * 60e3 - now()) / 1000), el = $("#timer");
     if (left <= 0) return finish();
     if (el) { el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; el.style.color = left < 300 ? "var(--bad)" : ""; } };
