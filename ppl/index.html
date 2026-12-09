@@ -414,8 +414,36 @@ function viewPrehled(app) {
 /* ====================== Učenie ====================== */
 let learnFilter = "ALL", session = null;
 function newSession() { return { served: 0, ok: 0, recent: [], cur: null, answered: false, extraNew: 0, mode: "new" }; }
+// relácia (počítadlo, režim, rozrobená otázka) sa ukladá, aby ju nezmazalo zatvorenie appky; platí do polnoci
+const dayKey = () => new Date().toDateString();
+function saveSession() { lsSet("ppl.sess", { day: dayKey(), filter: learnFilter, sess: session }); }
+(function restoreSession() {
+  const x = lsGet("ppl.sess", null);
+  if (x && x.sess) {
+    learnFilter = x.filter || "ALL";
+    session = x.sess;
+    if (x.day !== dayKey()) { session.served = 0; session.ok = 0; }   // nový deň: počítadlo od nuly, režim ostáva
+  }
+})();
+// prechod celým predmetom: každá otázka predmetu raz, chybné sa zaradia znova na koniec; postup ostáva aj na ďalšie dni
+let passes = lsGet("ppl.pass", {});
+function savePass() { lsSet("ppl.pass", passes); }
+function passOf(code) { return passes[code] || null; }
+function newPass(code, onlyWrong) {
+  const prev = passes[code];
+  const ids = onlyWrong && prev ? prev.missed.slice() : SUBJ[code].ids.slice();
+  passes[code] = { order: shuffle(ids), i: 0, ok1: 0, done: 0, missed: [], total: ids.length, started: now(), redo: !!onlyWrong };
+  savePass();
+}
+function passPick(code) {
+  const P = passOf(code);
+  if (!P) return null;
+  while (P.i < P.order.length && !Q[P.order[P.i]]) P.i++;   // vymazané otázky preskoč
+  return P.i < P.order.length ? P.order[P.i] : null;
+}
 
 function pickNext(sess) {
+  if (sess.mode === "pass") return learnFilter === "ALL" ? null : passPick(learnFilter);
   const t = now();
   const ids = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids;
   const recent = new Set(sess.recent.slice(-RELEARN_GAP));
@@ -470,8 +498,10 @@ function renderQuestion(app, id, opts) {
 }
 
 function viewUceni(app) {
+  if (learnFilter !== "ALL" && !SUBJ[learnFilter]) learnFilter = "ALL";
   if (!session) session = newSession();
   const sess = session;
+  if (sess.cur && !Q[sess.cur]) sess.cur = null;   // otázka z uloženej relácie už nie je v banke
   if (!sess.cur) {
     sess.cur = pickNext(sess);
     sess.answered = false; sess.chosen = null;
@@ -480,6 +510,23 @@ function viewUceni(app) {
   const filt = `<div class="row"><label class="label" for="lf">Predmet</label>
     <select id="lf"><option value="ALL">Všetky predmety</option>${DATA.subjects.map(s => `<option value="${s.code}" ${learnFilter === s.code ? "selected" : ""}>${s.no}. ${esc(s.name)}</option>`).join("")}</select>
     <span class="muted mono" style="margin-left:auto">${sess.ok}/${sess.served} správne</span></div>`;
+  if (!sess.cur && sess.mode === "pass" && learnFilter !== "ALL") {
+    const P = passOf(learnFilter), sub = SUBJ[learnFilter];
+    const firstOk = P ? P.ok1 : 0, total = P ? P.total : sub.ids.length, miss = P ? P.missed.length : 0;
+    app.innerHTML = `<div class="stack">${filt}<section class="panel stack">
+      <span class="label">Prechod predmetom</span>
+      <h1>${esc(sub.name)} – prejdené 🎉</h1>
+      <p>Správne napoprvé <b class="mono">${firstOk}/${total}</b> (${Math.round(100 * firstOk / Math.max(1, total))} %). ${miss ? `Chybných bolo <b class="mono">${miss}</b>, všetky si nakoniec opravil.` : "Bez jedinej chyby!"}</p>
+      <div class="row">
+        ${miss ? `<button class="btn primary" id="pwrong">Znova len chybné (${miss})</button>` : ""}
+        <button class="btn ${miss ? "" : "primary"}" id="pall">Znova celý predmet</button>
+        <button class="btn" id="pback">Späť na nové otázky</button></div>
+    </section></div>`;
+    if ($("#pwrong")) $("#pwrong").onclick = () => { newPass(learnFilter, true); sess.cur = null; viewUceni(app); };
+    $("#pall").onclick = () => { newPass(learnFilter, false); sess.cur = null; viewUceni(app); };
+    $("#pback").onclick = () => { sess.mode = "new"; sess.cur = null; viewUceni(app); };
+    bindFilter(); saveSession(); return;
+  }
   if (!sess.cur) {
     const ids = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids;
     const c = counts(ids);
@@ -499,7 +546,8 @@ function viewUceni(app) {
   }
   const id = sess.cur, q = Q[id];
   const s = st(id);
-  const kind = !s ? "Nová otázka" : s.b === 0 ? "Oprava chyby" : "Opakovanie";
+  const inPass = sess.mode === "pass";
+  const kind = inPass ? "Prechod predmetom" : !s ? "Nová otázka" : s.b === 0 ? "Oprava chyby" : "Opakovanie";
   const per = newPerDay(), nt = newToday();
   const ids0 = learnFilter === "ALL" ? ORDER : SUBJ[learnFilter].ids, dueN = counts(ids0).due;
   const modeBtn = sess.mode === "review"
@@ -513,15 +561,34 @@ function viewUceni(app) {
     fb = `<div class="feedback ${ok ? "ok" : "bad"}">${ok ? "Správne" : "Nesprávne, správna je " + LETTERS[sess.perm.indexOf(q.c)]} · ${when}</div>
       <div class="row"><button class="btn primary" id="next">Ďalšia otázka</button><span class="kbd">Enter</span></div>`;
   }
+  let passBar = "";
+  if (inPass) {
+    const P = passOf(learnFilter);
+    passBar = `<div class="row"><span class="chip ok">Prechod predmetom</span>
+        <span class="muted mono" style="font-size:12px">${esc(SUBJ[learnFilter].name)}: ${P.done}/${P.total} · správne napoprvé ${P.ok1}${P.missed.length ? ` · ${P.missed.length} na zopakovanie` : ""}</span>
+        <button class="btn" id="pstop" style="margin-left:auto">Prestávka</button></div>
+      <div class="progressline"><i style="width:${(100 * P.done / Math.max(1, P.total)).toFixed(1)}%"></i></div>`;
+  } else if (learnFilter !== "ALL") {
+    const P = passOf(learnFilter), sub = SUBJ[learnFilter];
+    passBar = P && P.i < P.order.length
+      ? `<div class="row"><button class="btn primary" id="pgo">▶ Pokračovať v prechode ${esc(sub.code)} (${P.done}/${P.total})</button></div>`
+      : `<div class="row"><button class="btn" id="pgo">▶ Prejsť celý predmet ${esc(sub.code)} (${sub.ids.length} otázok)</button></div>`;
+  }
   app.innerHTML = `<div class="stack">${filt}
-    <div class="row"><span class="chip ${kind === "Oprava chyby" ? "bad" : kind === "Nová otázka" ? "accent" : "chart"}">${kind}</span>
+    ${inPass ? passBar : `<div class="row"><span class="chip ${kind === "Oprava chyby" ? "bad" : kind === "Nová otázka" ? "accent" : "chart"}">${kind}</span>
       <span class="muted mono" style="font-size:12px">nové dnes ${nt} · plán ${per}</span>${modeBtn}</div>
-    <div class="progressline"><i style="width:${Math.min(100, 100 * nt / per)}%"></i></div>
+    <div class="progressline"><i style="width:${Math.min(100, 100 * nt / per)}%"></i></div>${passBar}`}
     ${renderQuestion(app, id, { perm: sess.perm, chosen: sess.chosen, reveal: sess.answered, hideState: true })}
     ${fb || `<span class="kbd">Klávesy 1–4 alebo A–D</span>`}
   </div>`;
-  bindFilter();
-  $("#modeb").onclick = () => { sess.mode = sess.mode === "review" ? "new" : "review"; if (!sess.answered) sess.cur = null; viewUceni(app); };
+  bindFilter(); saveSession();
+  if ($("#modeb")) $("#modeb").onclick = () => { sess.mode = sess.mode === "review" ? "new" : "review"; if (!sess.answered) sess.cur = null; viewUceni(app); };
+  if ($("#pgo")) $("#pgo").onclick = () => {
+    const P = passOf(learnFilter);
+    if (!P || P.i >= P.order.length) newPass(learnFilter, false);
+    sess.mode = "pass"; if (!sess.answered) sess.cur = null; viewUceni(app);
+  };
+  if ($("#pstop")) $("#pstop").onclick = () => { sess.mode = "new"; if (!sess.answered) sess.cur = null; viewUceni(app); };
   app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
   if (sess.answered) $("#next").onclick = next;
   function answer(i) {
@@ -531,10 +598,20 @@ function viewUceni(app) {
     const ok = sess.perm[i] === q.c;
     if (ok) sess.ok++;
     grade(id, ok);
+    if (inPass) {
+      const P = passOf(learnFilter);
+      const first = P.order.indexOf(id) === P.i && P.order.slice(0, P.i).indexOf(id) < 0;
+      if (first) { P.done++; if (ok) P.ok1++; }
+      if (!ok) { if (P.missed.indexOf(id) < 0) P.missed.push(id); P.order.push(id); }   // chybná sa vráti na koniec
+      savePass();
+    }
     viewUceni(app);
     const nb = $("#next"); if (nb) nb.focus();
   }
-  function next() { sess.recent.push(id); sess.cur = null; viewUceni(app); window.scrollTo(0, 0); }
+  function next() {
+    if (inPass) { const P = passOf(learnFilter); if (P && P.order[P.i] === id) { P.i++; savePass(); } }
+    sess.recent.push(id); sess.recent = sess.recent.slice(-20); sess.cur = null; viewUceni(app); window.scrollTo(0, 0);
+  }
   keyHandler = e => {
     if (e.target.closest("select, input, textarea")) return;
     const k = e.key.toUpperCase();
@@ -542,7 +619,7 @@ function viewUceni(app) {
     if (!sess.answered && idx >= 0) answer(idx);
     else if (sess.answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); }
   };
-  function bindFilter() { $("#lf").onchange = e => { const m = session.mode; learnFilter = e.target.value; session = newSession(); session.mode = m; viewUceni(app); }; }
+  function bindFilter() { $("#lf").onchange = e => { const m = session.mode; learnFilter = e.target.value; session = newSession(); session.mode = m === "pass" ? "new" : m; viewUceni(app); }; }
 }
 
 /* ====================== Test ====================== */
@@ -788,7 +865,7 @@ function viewNastaveni(app) {
   };
   $("#reset").onclick = () => {
     $("#resetc").innerHTML = `<span class="row"><span>Zmaže sa pokrok v ${Object.keys(state).length} otázkach.</span><button class="btn primary" id="resetY">Áno, vymazať</button></span>`;
-    $("#resetY").onclick = () => { state = {}; lsSet("ppl.history", []); exam = null; saveExam(); scheduleSave(); session = null; $("#resetc").textContent = "Vymazané."; };
+    $("#resetY").onclick = () => { state = {}; lsSet("ppl.history", []); exam = null; saveExam(); scheduleSave(); session = null; passes = {}; savePass(); lsSet("ppl.sess", null); $("#resetc").textContent = "Vymazané."; };
   };
 }
 
